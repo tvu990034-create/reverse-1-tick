@@ -1,0 +1,57 @@
+{
+  "review_date": "2026-12-12",
+  "workspace_raw_files": 0,
+  "workspace_raw_rows": 0,
+  "source_inventory": [
+    {
+      "source": "HF smtrading/VN30F1M_CSV",
+      "earliest": "2025-09-15 (advertised)",
+      "latest": "snapshot-dependent",
+      "rows": "21,371,469 (Viewer snapshot; unverified here)",
+      "months": "Advertised from 2025-09",
+      "event_type": "individual trades",
+      "timezone_confidence": "requires raw audit",
+      "canonical_eligibility": "candidate; not downloaded"
+    },
+    {
+      "source": "DNSE historical trades API",
+      "earliest": "unknown until queried",
+      "latest": "unknown until queried",
+      "rows": "N/A",
+      "months": "N/A",
+      "event_type": "historical trade records",
+      "timezone_confidence": "docs indicate VN local; verify",
+      "canonical_eligibility": "requires credentials/board ID"
+    },
+    {
+      "source": "Group7 candidate (source-repo note)",
+      "earliest": "2021-01-15 (reported)",
+      "latest": "2023-12-20 (reported)",
+      "rows": "2,147,855 (reported)",
+      "months": "2021-2023 (reported)",
+      "event_type": "claimed ticks",
+      "timezone_confidence": "unverified",
+      "canonical_eligibility": "quarantined"
+    },
+    {
+      "source": "Vnstock DNSE/SSI",
+      "earliest": "request-dependent",
+      "latest": "request-dependent",
+      "rows": "N/A",
+      "months": "N/A",
+      "event_type": "trades / OHLCV",
+      "timezone_confidence": "provider-specific",
+      "canonical_eligibility": "not verified"
+    },
+    {
+      "source": "Stockup",
+      "earliest": "2018-08 (1m bars advertised)",
+      "latest": "request-dependent",
+      "rows": "N/A",
+      "months": "N/A",
+      "event_type": "minute bars, not trades",
+      "timezone_confidence": "not verified",
+      "canonical_eligibility": "not eligible as trade-tick target"
+    }
+  ]
+}

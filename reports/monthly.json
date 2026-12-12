@@ -1,0 +1,31 @@
+{
+  "status": "NOT_RUN_NO_LOCAL_RAW_DATA",
+  "columns": [
+    "month",
+    "eligible",
+    "predictions",
+    "scored",
+    "coverage",
+    "correct",
+    "incorrect",
+    "flat",
+    "conditional_da",
+    "all_outcome_hit_rate",
+    "95%_CI",
+    "available_first_date",
+    "available_last_date",
+    "actual_trade_ticks",
+    "uncovered",
+    "missing_data_reasons",
+    "month_status"
+  ],
+  "months": [
+    "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12",
+    "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12",
+    "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12",
+    "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"
+  ],
+  "row_template": ["N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "Not acquired; completeness unknown", "NOT_RUN_NO_LOCAL_RAW_DATA"],
+  "template_expansion": "For each value in months, prepend the month string to row_template; columns define the positional fields.",
+  "note": "N/A means the benchmark was not run because no raw historical tick files were acquired; it does not mean zero trades or 0% DA."
+}

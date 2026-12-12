@@ -1,0 +1,6 @@
+source,earliest,latest,rows,months,event_type,timezone_confidence,canonical_eligibility
+HF smtrading/VN30F1M_CSV,2025-09-15 (advertised),snapshot-dependent,"21,371,469 (Viewer snapshot; unverified here)",Advertised from 2025-09,individual trades,requires raw audit,candidate; not downloaded
+DNSE historical trades API,unknown until queried,unknown until queried,N/A,N/A,historical trade records,docs indicate VN local; verify,requires credentials/board ID
+Group7 candidate (source-repo note),2021-01-15 (reported),2023-12-20 (reported),"2,147,855 (reported)",2021-2023 (reported),claimed ticks,unverified,quarantined
+Vnstock DNSE/SSI,request-dependent,request-dependent,N/A,N/A,trades / OHLCV,provider-specific,not verified
+Stockup,2018-08 (1m bars advertised),request-dependent,N/A,N/A,"minute bars, not trades",not verified,not eligible as trade-tick target

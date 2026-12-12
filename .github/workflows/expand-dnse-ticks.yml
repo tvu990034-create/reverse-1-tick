@@ -1,0 +1,58 @@
+name: expand-dnse-historical-trades
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: First Vietnam-local calendar date (YYYY-MM-DD)
+        required: true
+        type: string
+      end_date:
+        description: Last Vietnam-local calendar date, inclusive (YYYY-MM-DD)
+        required: true
+        type: string
+      board_id:
+        description: Derivative board ID assigned by DNSE
+        required: true
+        type: string
+      symbol:
+        description: DNSE trade symbol / alias
+        required: true
+        default: VN30F1M
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Retrieve date windows with pagination and retries
+        env:
+          DNSE_API_KEY: ${{ secrets.DNSE_API_KEY }}
+          DNSE_API_SECRET: ${{ secrets.DNSE_API_SECRET }}
+          DNSE_API_VERSION: ${{ secrets.DNSE_API_VERSION }}
+          DNSE_DATE_HEADER: ${{ secrets.DNSE_DATE_HEADER }}
+        run: >-
+          python scripts/download_dnse_history.py
+          --start "${{ inputs.start_date }}"
+          --end "${{ inputs.end_date }}"
+          --board-id "${{ inputs.board_id }}"
+          --symbol "${{ inputs.symbol }}"
+      - name: Upload raw DNSE pages and date manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f1m-dnse-raw-${{ github.run_id }}
+          path: |
+            data/raw/dnse/
+            data/manifests/dnse_download_manifest.json
+          retention-days: 90
+          if-no-files-found: error

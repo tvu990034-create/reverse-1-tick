@@ -1,0 +1,21 @@
+{
+  "status": "NOT_RUN_NO_LOCAL_RAW_DATA",
+  "raw_tick_rows_acquired": 0,
+  "eligible_oos_decisions": null,
+  "predictions_generated": null,
+  "actual_next_tick_available": null,
+  "final_scoring_coverage": null,
+  "conditional_da": null,
+  "conditional_da_95_ci": null,
+  "all_outcome_hit_rate": null,
+  "flat_rate": null,
+  "correct": null,
+  "incorrect_directional": null,
+  "flat_outcomes": null,
+  "source_completeness": "UNKNOWN",
+  "notes": [
+    "No raw files are present in data/raw.",
+    "Do not interpret no local observations as zero market trades.",
+    "No historical predictions or metrics have been fabricated."
+  ]
+}

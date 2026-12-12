@@ -1,0 +1,42 @@
+{
+  "2023": {
+    "status": "NOT_RUN_NO_LOCAL_RAW_DATA",
+    "eligible_oos_decisions": null,
+    "predictions_generated": null,
+    "scored_decisions": null,
+    "coverage": null,
+    "conditional_da": null,
+    "all_outcome_hit_rate": null,
+    "flat_rate": null
+  },
+  "2024": {
+    "status": "NOT_RUN_NO_LOCAL_RAW_DATA",
+    "eligible_oos_decisions": null,
+    "predictions_generated": null,
+    "scored_decisions": null,
+    "coverage": null,
+    "conditional_da": null,
+    "all_outcome_hit_rate": null,
+    "flat_rate": null
+  },
+  "2025": {
+    "status": "NOT_RUN_NO_LOCAL_RAW_DATA",
+    "eligible_oos_decisions": null,
+    "predictions_generated": null,
+    "scored_decisions": null,
+    "coverage": null,
+    "conditional_da": null,
+    "all_outcome_hit_rate": null,
+    "flat_rate": null
+  },
+  "2026": {
+    "status": "NOT_RUN_NO_LOCAL_RAW_DATA",
+    "eligible_oos_decisions": null,
+    "predictions_generated": null,
+    "scored_decisions": null,
+    "coverage": null,
+    "conditional_da": null,
+    "all_outcome_hit_rate": null,
+    "flat_rate": null
+  }
+}

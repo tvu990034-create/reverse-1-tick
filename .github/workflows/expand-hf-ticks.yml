@@ -1,0 +1,48 @@
+name: expand-huggingface-tick-archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_benchmark:
+        description: Run monthly 2023-2026 benchmark after download
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install data dependencies
+        run: |
+          python -m pip install -r requirements.txt && python -m pip install -r requirements-data.txt
+      - name: Download every daily archive at the pinned revision
+        run: python scripts/download_hf_archive.py
+      - name: Run one-tick-ahead monthly benchmark
+        if: inputs.run_benchmark
+        run: python scripts/run_benchmark.py --source huggingface --start-month 2023-01 --end-month 2026-12 --output-dir reports/run-hf-${{ github.run_id }}
+      - name: Upload raw archive and acquisition manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f1m-hf-raw-${{ github.run_id }}
+          path: |
+            data/raw/huggingface/
+            data/manifests/huggingface_download_manifest.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Upload benchmark output
+        if: inputs.run_benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f1m-one-tick-benchmark-${{ github.run_id }}
+          path: reports/run-hf-${{ github.run_id }}/
+          retention-days: 90
+          if-no-files-found: error
