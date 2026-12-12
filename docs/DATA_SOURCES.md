@@ -57,11 +57,19 @@ Authentication is account-specific and uses HMAC-signed request headers (API key
 
 The continuous `VN30F1M` alias does not by itself identify a fixed expiry. The loader only promotes rows when an exact contract identity is documented in response metadata; otherwise, records remain unmatched. A successful HTTP request is not proof of historical depth or completeness; every date/page must be audited from returned bytes.
 
-## 3. Group7 2021–2023 candidate — Quarantined
+## 3. Cross-check of the existing `reverse` research repository
+
+The `reverse` repository's `main` branch and its `data/dnse-oos-stream`, `experiment/dnse-fresh-oos-acquisition-20261208`, and tick-related experiment branches were inspected. Their Git trees contain `VN30F1M_5m.csv` and small 5-minute test files, but no raw matched-trade tick archive.
+
+The retained `dnse-public-tick-horizon-benchmark` Actions artifact is a result package (CSV/JSON plus a source-revision pointer), not raw trades. Despite its artifact name, its own JSON records `tick_source=smtrading/VN30F1M_CSV` and the same pinned revision used by this project; it reports 28,182,523 input ticks for that separate horizon experiment. That count is not treated as an independent source or substituted for this run's fresh 305-file recount. A separate `dnse-collection-blocked` artifact contains a status note stating that no market data was fetched.
+
+Therefore, there was no raw tick tape to copy from `reverse`, and its saved DNSE-labelled reports do not demonstrate that DNSE historical trades had been acquired. The canonical benchmark here uses the pinned HF archive downloaded and counted directly; DNSE remains pending.
+
+## 4. Group7 2021–2023 candidate — Quarantined
 
 A separate Group7 candidate reported in the source-repository research inventory has 2,147,855 rows from 2021-01-15 to 2023-12-20. It is not part of the canonical benchmark because timezone interpretation and expiry/roll identity are unresolved and approximately 4.55% of its rows have missing quantity. Its advertised count/date range are not locally revalidated in this run. Do not combine it with the HF archive unless the actual data bytes and semantics have been checked.
 
-## 4. Source inventory summary
+## 5. Source inventory summary
 
 | Source | Earliest | Latest | Rows locally acquired | Event type | Timezone confidence | Eligibility |
 |---|---|---|---:|---|---|---|
@@ -69,11 +77,11 @@ A separate Group7 candidate reported in the source-repository research inventory
 | DNSE API | Not retrieved | Not retrieved | 0 | Historical trade response when configured | Documentation indicates Vietnam-local timestamp | Pending rotated secrets and derivative board ID |
 | Group7 candidate | 2021-01-15 (reported) | 2023-12-20 (reported) | 0 canonical rows | Candidate tick records | Unverified | Quarantined |
 
-## 5. Historical gaps
+## 6. Historical gaps
 
 The canonical downloaded HF archive begins on 2025-09-15. Therefore, 2023, 2024, and January–August 2025 remain N/A in the monthly report. N/A means no canonical archive file was acquired for that period; it does not mean there were no exchange trades. DNSE backfill and Group7 verification are required before those periods can be evaluated.
 
-## 6. Reproducible acquisition and validation
+## 7. Reproducible acquisition and validation
 
 1. Enumerate files at the pinned HF revision; do not rely on a Dataset Viewer row count.
 2. Download every daily file, verify gzip/CSV schema, and record rows, source timestamps, retrieval time, bytes, SHA-256 and explicit failures.
