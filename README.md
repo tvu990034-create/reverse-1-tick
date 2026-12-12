@@ -45,7 +45,7 @@ Full-archive counts for the primary model: 5,902,157 correct directional outcome
 
 The canonical downloaded source begins on 15 September 2025. There are no verified canonical trade-tick files for 2023 or 2024, or January–August 2025; those months are N/A, not zero market activity. A separate Group7 candidate reportedly spans 2021–2023 but remains quarantined because timezone and contract-roll semantics are unresolved and about 4.55% of quantity values are missing.
 
-DNSE historical acquisition has not been executed in this run. DNSE documents `GET /price/{symbol}/trades`, one-day `from`/`to` windows, pagination via `nextPageToken`, and account-specific HMAC authentication. A verified derivative `boardId` and rotated credentials configured as GitHub Actions secrets are required. The API's continuous `VN30F1M` alias must not be used to match across expiry changes without a documented exact contract field.
+DNSE historical acquisition has not been executed in this run. A resumable, one-day-window downloader is included at `scripts/download_dnse_history.py`, with a manual GitHub Actions workflow at `.github/workflows/expand-dnse-ticks.yml`. DNSE documents `GET /price/{symbol}/trades`, one-day `from`/`to` windows, pagination via `nextPageToken`, and account-specific HMAC authentication. A verified derivative `boardId` and rotated credentials configured as GitHub Actions secrets are required. The API's continuous `VN30F1M` alias must not be used to match across expiry changes without a documented exact contract field.
 
 ## Reproduce
 
@@ -85,6 +85,8 @@ Never paste credentials into issues, chat, workflow inputs, code, or artifacts. 
 - `reports/yearly.csv`, `reports/yearly.json` — pooled yearly summaries.
 - `reports/overall_report.md`, `reports/overall.json`, `reports/overall_summary.json` — benchmark results and provenance.
 - `reports/hf_download_manifest.json` — per-file retrieval date, row count, timestamps, bytes and SHA-256.
+- `reports/prediction_ledger_integrity.json` — SHA-256 for each row-aligned prediction/target array.
 - `reports/data_quality_audit.md` — raw archive audit.
+- `scripts/download_dnse_history.py` and `.github/workflows/expand-dnse-ticks.yml` — resumable DNSE backfill, pending fresh secrets and a verified board ID.
 
 The benchmark remains a research evaluation; a strong Conditional DA does not establish net trading returns after spread, fees, latency or market impact.
