@@ -4,7 +4,7 @@ Review date: 13 December 2026. This document separates acquired bytes from publi
 
 ## 1. Acquired public Hugging Face archive
 
-Source: [`smtrading/VN30F1M_CSV`](https://huggingface.co/datasets/smtrading/VN30F1M_CSV)  
+Source: [`smtrading/VN30F1M_CSV`](https://huggingface.co/datasets/smtrading/VN30F1M_CSV)
 Pinned revision: `5a2e583e8cfc7c8601e90678f56cc0a39fc52d46`.
 
 | Field | Verified result |
