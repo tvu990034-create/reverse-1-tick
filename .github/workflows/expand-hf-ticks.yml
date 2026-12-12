@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: true
+  push:
+    branches:
+      - feat/one-tick-ahead-benchmark
+    paths:
+      - .github/workflows/expand-hf-ticks.yml
 
 permissions:
   contents: read
