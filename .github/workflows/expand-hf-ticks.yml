@@ -1,0 +1,65 @@
+name: expand-huggingface-tick-archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_benchmark:
+        description: Run the full chronological one-tick-ahead benchmark after download
+        required: true
+        type: boolean
+        default: true
+  push:
+    branches:
+      - feat/one-tick-ahead-benchmark
+    paths:
+      - .github/workflows/expand-hf-ticks.yml
+      - scripts/download_hf_archive.py
+      - scripts/run_benchmark_streaming.py
+      - src/reverse_tick/**
+      - tests/test_streaming_benchmark.py
+
+permissions:
+  contents: read
+
+jobs:
+  acquire-and-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install project and data dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r requirements-data.txt
+      - name: Download every daily archive at the pinned revision
+        run: python scripts/download_hf_archive.py
+      - name: Run memory-bounded chronological one-tick-ahead benchmark
+        if: github.event_name != 'workflow_dispatch' || inputs.run_benchmark
+        run: >-
+          python scripts/run_benchmark_streaming.py
+          --raw-dir data/raw/huggingface
+          --output-dir reports/streaming-run-${{ github.run_id }}
+          --start-month 2023-01
+          --end-month 2026-12
+      - name: Upload raw source files and acquisition manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f1m-hf-raw-${{ github.run_id }}
+          path: |
+            data/raw/huggingface/
+            data/manifests/huggingface_download_manifest.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Upload benchmark reports and per-row prediction arrays
+        if: github.event_name != 'workflow_dispatch' || inputs.run_benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f1m-one-tick-benchmark-${{ github.run_id }}
+          path: reports/streaming-run-${{ github.run_id }}/
+          retention-days: 90
+          if-no-files-found: error

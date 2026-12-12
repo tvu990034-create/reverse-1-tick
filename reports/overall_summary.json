@@ -1,0 +1,69 @@
+{
+  "eligible": 28570664,
+  "predictions": 28570664,
+  "scored": 28570648,
+  "coverage": 0.999999439985014,
+  "prediction_coverage": 1.0,
+  "next_tick_available": 28570648,
+  "next_tick_availability": 0.999999439985014,
+  "matched_trade_coverage": 0.999999439985014,
+  "final_scoring_coverage": 0.999999439985014,
+  "uncovered": 16,
+  "correct": 5902157,
+  "incorrect": 4128569,
+  "flat": 18539922,
+  "conditional_da": 0.5884077583217805,
+  "conditional_da_wilson_95": [
+    0.5881031772636065,
+    0.5887122716650885
+  ],
+  "all_outcome_hit_rate": 0.20658113879671192,
+  "all_outcome_hit_rate_wilson_95": [
+    0.20643272673614774,
+    0.2067296297603742
+  ],
+  "flat_rate": 0.6489149983577551,
+  "eligible_oos_decisions": 28570664,
+  "predictions_generated": 28570664,
+  "actual_next_tick_available": 28570648,
+  "scored_decisions": 28570648,
+  "correct_predictions": 5902157,
+  "incorrect_directional_predictions": 4128569,
+  "flat_outcomes": 18539922,
+  "uncovered_decisions": 16,
+  "conditional_da_block_bootstrap_95": [
+    0.5608603582771983,
+    0.6080070023913132
+  ],
+  "baseline_3class": {
+    "eligible": 28570664,
+    "predictions": 28570664,
+    "scored": 28570648,
+    "coverage": 0.999999439985014,
+    "prediction_coverage": 1.0,
+    "next_tick_available": 28570648,
+    "next_tick_availability": 0.999999439985014,
+    "matched_trade_coverage": 0.999999439985014,
+    "final_scoring_coverage": 0.999999439985014,
+    "uncovered": 16,
+    "correct": 131303,
+    "incorrect": 9899423,
+    "flat": 18539922,
+    "conditional_da": 0.01309007942196806,
+    "conditional_da_wilson_95": [
+      0.013019927369763878,
+      0.01316060441700668
+    ],
+    "all_outcome_hit_rate": 0.004595730555358772,
+    "all_outcome_hit_rate_wilson_95": [
+      0.004570996312170405,
+      0.004620598017425814
+    ],
+    "flat_rate": 0.6489149983577551
+  },
+  "observed_trading_dates": 305,
+  "source_completeness_verified": false,
+  "coverage_universe": "observed eligible matched-trade records in the pinned public archive only",
+  "training_sample_every_n_source_rows": 100,
+  "final_training_sample_rows": 285559
+}
