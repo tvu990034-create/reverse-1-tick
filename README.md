@@ -8,7 +8,7 @@ target[N] = sign(price[next eligible same-contract trade] - price[N])
 
 The next eligible event may share the same exchange timestamp as event `N`; deterministic sequence/source ordering resolves that case. Quote updates are not target events.
 
-> **Current status (12 December 2026): scaffold and unit tests only.** No historical archive was downloaded into this execution environment, and no OOS benchmark has been run. The monthly report therefore contains `N/A`; no DA, coverage, data-row, or CI result is fabricated.
+> **Current status (12 December 2026): scaffold and unit tests only.** No historical archive was downloaded into this execution environment, and no OOS benchmark has been run. The monthly report therefore contains `N/A`; no DA, coverage, or historical data-row result is fabricated. Local and GitHub test/security checks have passed.
 
 ## Project state
 
@@ -24,7 +24,7 @@ The next eligible event may share the same exchange timestamp as event `N`; dete
 | DNSE historical downloader | Implemented; requires GitHub Actions secrets and board ID |
 | Raw tick data locally acquired here | **0 rows** |
 | Historical OOS benchmark | **Not run — no local raw archive** |
-| Unit tests | **31 passed** locally on Python 3.13; GitHub CI still pending |
+| Unit tests | **31 passed** locally; GitHub Actions Python 3.11/3.12 and Gitleaks checks PASS |
 
 ## Quick start
 
@@ -63,12 +63,12 @@ The downloader also needs the correct `--board-id` for the derivative board and 
 
 ## Metrics and coverage
 
-- **Conditional DA** = correct / (correct + incorrect directional outcomes). FLAT *outcomes* are excluded from this denominator.
+- **Conditional DA** = correct / (correct + incorrect directional outcomes). FLAT outcomes are excluded from this denominator.
 - **All-outcome hit rate** = correct / all scored outcomes; FLAT outcomes count as incorrect.
 - **Flat rate** = FLAT outcomes / all scored outcomes.
 - **Prediction coverage** = generated predictions / eligible decisions.
 - **Next-tick availability** = decisions with an identifiable next same-contract trade / eligible decisions.
-- **Matched-trade coverage** = valid current and next trade prices / eligible decisions.
+- **Matched-trade coverage** = decisions with valid current and next trade prices / eligible decisions.
 - **Final scoring coverage** = successfully scored predictions / eligible OOS decisions.
 
 Missing next trades, unidentified contracts, missing predictions, and invalid records must remain visible as uncovered or separately rejected records. The engine emits one prediction per eligible event; when no train history exists, its explicit cold-start prediction is `FLAT`, not a silently dropped row.
