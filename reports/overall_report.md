@@ -1,45 +1,26 @@
-# Overall Benchmark Report — Initial Build
+# Overall VN30F1M One-Trade-Tick-Ahead Benchmark
 
-**Run status:** NOT RUN on historical source data. This is an implementation and integrity report, not a performance report.
+- Eligible observed decisions: 28,570,664
+- Predictions: 28,570,664 (100.000000%)
+- Scored next-tick outcomes: 28,570,648 (99.999944%)
+- Uncovered: 16
+- Conditional DA: 58.840776%
+- 95% Wilson CI: [58.810318%, 58.871227%]
+- 95% five-session moving-block bootstrap CI: [56.086036%, 60.800700%]
+- All-outcome hit rate: 20.658114%
+- Flat outcome rate: 64.891500%
+- 3-class baseline Conditional DA: 1.309008%
+- 3-class baseline all-outcome hit rate: 0.459573%
+- Correct / incorrect directional / flat: 5902157 / 4128569 / 18539922
 
-| Metric | Current verified value |
-|---|---:|
-| Historical raw tick rows acquired in this workspace | 0 |
-| Earliest / latest locally verified tick | N/A |
-| Eligible OOS decisions | N/A |
-| Predictions generated | N/A |
-| Actual next-tick availability | N/A |
-| Final scoring coverage | N/A |
-| Conditional DA | N/A |
-| All-outcome hit rate | N/A |
-| Flat rate | N/A |
-| Correct / incorrect directional / flat outcomes | N/A |
-| 95% confidence intervals | N/A |
-| Complete months with verified trade history | 0 verified; unknown source completeness |
+## Interpretation
 
-No result has been copied from the one-second reference repository. No monthly table cell in `monthly.md` is inferred from the absence of local files. The 48 months from January 2023 to December 2026 are all represented as `N/A` because this workspace has not acquired a canonical historical event tape.
-
-## Implemented components
-
-- Event-level UP/DOWN/FLAT target using the next actual same-contract trade.
-- Stable equal-timestamp ordering, strict contract matching, raw quote exclusion, and explicit no-next-event coverage reasons.
-- Tick-native causal feature builder and chronological monthly expanding-window model.
-- Prediction ledger with source event, outcome event and training provenance.
-- Conditional DA, all-outcome hit rate, flat rate, Wilson intervals and moving-block bootstrap interval.
-- Resumable HF file acquisition and DNSE day/page acquisition with checksums and separate failed records.
-- Source-overlap audit command, test suite, CI and secret scanning workflows.
-
-## Verified local checks
-
-- Python compilation: PASS.
-- Unit tests: **31 passed** (synthetic fixtures only).
-- CLI help for benchmark and source-overlap scripts: PASS.
-- Credential-material regression test: PASS.
-- GitHub Actions CI / secret scan: pending push and PR execution.
-
-## Open blockers
-
-1. HF daily trade files must be downloaded from the pinned dataset revision and checked against the current source snapshot; the advertised Viewer row count is not a local file count.
-2. DNSE backfill requires GitHub Actions secrets `DNSE_API_KEY`, `DNSE_API_SECRET`, `DNSE_API_VERSION`, `DNSE_DATE_HEADER`, and an account-valid `boardId`.
-3. Pre-15 September 2025 individual ticks, exact contract identity on DNSE responses, and an authoritative timezone/roll map remain unverified.
-4. Source completeness must be independently established before coverage can be described as full exchange-universe coverage. Any computed rate from the current scripts is explicitly coverage over observed acquired archive events.
+The primary model trains only on matured UP/DOWN labels because the headline metric is Conditional DA. Actual FLAT outcomes remain in the scored denominator for all-outcome hit rate; when the model predicts FLAT, that prediction is incorrect on every directional outcome for Conditional DA.
+The three-class baseline was inspected through February 2026. Its FLAT-dominant collapse motivated the directional-only primary classifier; September 2025-February 2026 is therefore development/selection data, not confirmatory holdout.
+The directional-only model specification was frozen after February 2026. March-December 2026 is reported separately as a chronological holdout, but remains retrospective evaluation within one unverified third-party archive.
+| Period | Eligible | Scored | Coverage | Correct | Incorrect | Flat | Conditional DA | Wilson 95% CI | 5-session block bootstrap 95% CI |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| Development/selection 2025-09 to 2026-02 | 9,744,000 | 9,743,994 | 99.999938% | 1,927,958 | 1,610,887 | 6,205,149 | 54.479866% | [54.427976%, 54.531745%] | [47.254597%, 59.991322%] |
+| Temporal holdout 2026-03 to 2026-12 | 18,826,664 | 18,826,654 | 99.999947% | 3,974,199 | 2,517,682 | 12,334,773 | 61.217989% | [61.180501%, 61.255464%] | [60.511692%, 61.768498%] |
+The score is conditional next-trade price direction on the observed archive. It is not executable fill accuracy, profitability, or proof of full exchange coverage.
+The source timezone and uploader provenance are not independently verified. Side codes are not interpreted.

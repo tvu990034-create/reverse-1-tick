@@ -1,0 +1,2442 @@
+[
+  {
+    "date": "2025-09-15",
+    "correct": 0,
+    "directional": 26906,
+    "scored": 81275,
+    "eligible": 81275,
+    "flat": 54369
+  },
+  {
+    "date": "2025-09-16",
+    "correct": 0,
+    "directional": 26906,
+    "scored": 81275,
+    "eligible": 81275,
+    "flat": 54369
+  },
+  {
+    "date": "2025-09-17",
+    "correct": 0,
+    "directional": 28876,
+    "scored": 82190,
+    "eligible": 82190,
+    "flat": 53314
+  },
+  {
+    "date": "2025-09-18",
+    "correct": 0,
+    "directional": 6671,
+    "scored": 14867,
+    "eligible": 14868,
+    "flat": 8196
+  },
+  {
+    "date": "2025-09-19",
+    "correct": 0,
+    "directional": 27957,
+    "scored": 86149,
+    "eligible": 86149,
+    "flat": 58192
+  },
+  {
+    "date": "2025-09-22",
+    "correct": 0,
+    "directional": 36260,
+    "scored": 102834,
+    "eligible": 102834,
+    "flat": 66574
+  },
+  {
+    "date": "2025-09-23",
+    "correct": 0,
+    "directional": 30001,
+    "scored": 89059,
+    "eligible": 89059,
+    "flat": 59058
+  },
+  {
+    "date": "2025-09-24",
+    "correct": 0,
+    "directional": 41568,
+    "scored": 117769,
+    "eligible": 117769,
+    "flat": 76201
+  },
+  {
+    "date": "2025-09-25",
+    "correct": 0,
+    "directional": 23182,
+    "scored": 72679,
+    "eligible": 72679,
+    "flat": 49497
+  },
+  {
+    "date": "2025-09-26",
+    "correct": 0,
+    "directional": 24908,
+    "scored": 78887,
+    "eligible": 78887,
+    "flat": 53979
+  },
+  {
+    "date": "2025-09-29",
+    "correct": 0,
+    "directional": 28654,
+    "scored": 87306,
+    "eligible": 87306,
+    "flat": 58652
+  },
+  {
+    "date": "2025-09-30",
+    "correct": 0,
+    "directional": 30832,
+    "scored": 92886,
+    "eligible": 92886,
+    "flat": 62054
+  },
+  {
+    "date": "2025-10-01",
+    "correct": 14654,
+    "directional": 23198,
+    "scored": 71960,
+    "eligible": 71960,
+    "flat": 48762
+  },
+  {
+    "date": "2025-10-02",
+    "correct": 15411,
+    "directional": 24520,
+    "scored": 77293,
+    "eligible": 77293,
+    "flat": 52773
+  },
+  {
+    "date": "2025-10-03",
+    "correct": 16933,
+    "directional": 26860,
+    "scored": 84141,
+    "eligible": 84141,
+    "flat": 57281
+  },
+  {
+    "date": "2025-10-06",
+    "correct": 19924,
+    "directional": 33157,
+    "scored": 93145,
+    "eligible": 93145,
+    "flat": 59988
+  },
+  {
+    "date": "2025-10-07",
+    "correct": 13568,
+    "directional": 21771,
+    "scored": 68793,
+    "eligible": 68793,
+    "flat": 47022
+  },
+  {
+    "date": "2025-10-08",
+    "correct": 19928,
+    "directional": 32618,
+    "scored": 94376,
+    "eligible": 94376,
+    "flat": 61758
+  },
+  {
+    "date": "2025-10-09",
+    "correct": 18610,
+    "directional": 30057,
+    "scored": 95274,
+    "eligible": 95274,
+    "flat": 65217
+  },
+  {
+    "date": "2025-10-10",
+    "correct": 15552,
+    "directional": 25410,
+    "scored": 82885,
+    "eligible": 82885,
+    "flat": 57475
+  },
+  {
+    "date": "2025-10-13",
+    "correct": 18558,
+    "directional": 31341,
+    "scored": 88525,
+    "eligible": 88525,
+    "flat": 57184
+  },
+  {
+    "date": "2025-10-14",
+    "correct": 24168,
+    "directional": 39810,
+    "scored": 108248,
+    "eligible": 108248,
+    "flat": 68438
+  },
+  {
+    "date": "2025-10-15",
+    "correct": 19977,
+    "directional": 31708,
+    "scored": 88235,
+    "eligible": 88235,
+    "flat": 56527
+  },
+  {
+    "date": "2025-10-16",
+    "correct": 15848,
+    "directional": 25103,
+    "scored": 72876,
+    "eligible": 72877,
+    "flat": 47773
+  },
+  {
+    "date": "2025-10-17",
+    "correct": 18460,
+    "directional": 31779,
+    "scored": 88485,
+    "eligible": 88485,
+    "flat": 56706
+  },
+  {
+    "date": "2025-10-20",
+    "correct": 22366,
+    "directional": 39324,
+    "scored": 100400,
+    "eligible": 100400,
+    "flat": 61076
+  },
+  {
+    "date": "2025-10-21",
+    "correct": 34954,
+    "directional": 61962,
+    "scored": 144736,
+    "eligible": 144736,
+    "flat": 82774
+  },
+  {
+    "date": "2025-10-22",
+    "correct": 29269,
+    "directional": 51091,
+    "scored": 122511,
+    "eligible": 122511,
+    "flat": 71420
+  },
+  {
+    "date": "2025-10-23",
+    "correct": 25158,
+    "directional": 42893,
+    "scored": 111502,
+    "eligible": 111502,
+    "flat": 68609
+  },
+  {
+    "date": "2025-10-24",
+    "correct": 29572,
+    "directional": 50291,
+    "scored": 128048,
+    "eligible": 128048,
+    "flat": 77757
+  },
+  {
+    "date": "2025-10-27",
+    "correct": 29361,
+    "directional": 51208,
+    "scored": 127875,
+    "eligible": 127875,
+    "flat": 76667
+  },
+  {
+    "date": "2025-10-28",
+    "correct": 29810,
+    "directional": 51729,
+    "scored": 128174,
+    "eligible": 128174,
+    "flat": 76445
+  },
+  {
+    "date": "2025-10-29",
+    "correct": 19330,
+    "directional": 32025,
+    "scored": 89108,
+    "eligible": 89108,
+    "flat": 57083
+  },
+  {
+    "date": "2025-10-30",
+    "correct": 22466,
+    "directional": 38351,
+    "scored": 102919,
+    "eligible": 102919,
+    "flat": 64568
+  },
+  {
+    "date": "2025-10-31",
+    "correct": 22461,
+    "directional": 38389,
+    "scored": 103295,
+    "eligible": 103295,
+    "flat": 64906
+  },
+  {
+    "date": "2025-11-03",
+    "correct": 29356,
+    "directional": 50354,
+    "scored": 125512,
+    "eligible": 125512,
+    "flat": 75158
+  },
+  {
+    "date": "2025-11-04",
+    "correct": 27190,
+    "directional": 45980,
+    "scored": 116019,
+    "eligible": 116019,
+    "flat": 70039
+  },
+  {
+    "date": "2025-11-05",
+    "correct": 21348,
+    "directional": 36161,
+    "scored": 95599,
+    "eligible": 95599,
+    "flat": 59438
+  },
+  {
+    "date": "2025-11-06",
+    "correct": 22869,
+    "directional": 37938,
+    "scored": 102517,
+    "eligible": 102517,
+    "flat": 64579
+  },
+  {
+    "date": "2025-11-07",
+    "correct": 20464,
+    "directional": 34496,
+    "scored": 91737,
+    "eligible": 91737,
+    "flat": 57241
+  },
+  {
+    "date": "2025-11-10",
+    "correct": 21210,
+    "directional": 35289,
+    "scored": 94499,
+    "eligible": 94499,
+    "flat": 59210
+  },
+  {
+    "date": "2025-11-11",
+    "correct": 26057,
+    "directional": 43940,
+    "scored": 114217,
+    "eligible": 114217,
+    "flat": 70277
+  },
+  {
+    "date": "2025-11-12",
+    "correct": 20718,
+    "directional": 34544,
+    "scored": 95385,
+    "eligible": 95385,
+    "flat": 60841
+  },
+  {
+    "date": "2025-11-13",
+    "correct": 20308,
+    "directional": 33668,
+    "scored": 93742,
+    "eligible": 93742,
+    "flat": 60074
+  },
+  {
+    "date": "2025-11-14",
+    "correct": 15967,
+    "directional": 26233,
+    "scored": 77383,
+    "eligible": 77383,
+    "flat": 51150
+  },
+  {
+    "date": "2025-11-17",
+    "correct": 17673,
+    "directional": 28817,
+    "scored": 81139,
+    "eligible": 81139,
+    "flat": 52322
+  },
+  {
+    "date": "2025-11-18",
+    "correct": 17653,
+    "directional": 28411,
+    "scored": 85519,
+    "eligible": 85519,
+    "flat": 57108
+  },
+  {
+    "date": "2025-11-19",
+    "correct": 15696,
+    "directional": 24013,
+    "scored": 67690,
+    "eligible": 67690,
+    "flat": 43677
+  },
+  {
+    "date": "2025-11-20",
+    "correct": 13577,
+    "directional": 21216,
+    "scored": 64197,
+    "eligible": 64198,
+    "flat": 42981
+  },
+  {
+    "date": "2025-11-21",
+    "correct": 19016,
+    "directional": 31225,
+    "scored": 86571,
+    "eligible": 86571,
+    "flat": 55346
+  },
+  {
+    "date": "2025-11-24",
+    "correct": 14576,
+    "directional": 23876,
+    "scored": 72211,
+    "eligible": 72211,
+    "flat": 48335
+  },
+  {
+    "date": "2025-11-25",
+    "correct": 14963,
+    "directional": 24324,
+    "scored": 73374,
+    "eligible": 73374,
+    "flat": 49050
+  },
+  {
+    "date": "2025-11-26",
+    "correct": 15855,
+    "directional": 25715,
+    "scored": 80259,
+    "eligible": 80259,
+    "flat": 54544
+  },
+  {
+    "date": "2025-11-27",
+    "correct": 15223,
+    "directional": 23972,
+    "scored": 73826,
+    "eligible": 73826,
+    "flat": 49854
+  },
+  {
+    "date": "2025-11-28",
+    "correct": 14288,
+    "directional": 22968,
+    "scored": 71942,
+    "eligible": 71942,
+    "flat": 48974
+  },
+  {
+    "date": "2025-12-01",
+    "correct": 13705,
+    "directional": 21483,
+    "scored": 66785,
+    "eligible": 66785,
+    "flat": 45302
+  },
+  {
+    "date": "2025-12-02",
+    "correct": 16659,
+    "directional": 26097,
+    "scored": 83695,
+    "eligible": 83695,
+    "flat": 57598
+  },
+  {
+    "date": "2025-12-03",
+    "correct": 14100,
+    "directional": 23092,
+    "scored": 71791,
+    "eligible": 71791,
+    "flat": 48699
+  },
+  {
+    "date": "2025-12-04",
+    "correct": 14245,
+    "directional": 22466,
+    "scored": 72522,
+    "eligible": 72522,
+    "flat": 50056
+  },
+  {
+    "date": "2025-12-05",
+    "correct": 14537,
+    "directional": 23348,
+    "scored": 70489,
+    "eligible": 70489,
+    "flat": 47141
+  },
+  {
+    "date": "2025-12-12",
+    "correct": 22529,
+    "directional": 37279,
+    "scored": 99186,
+    "eligible": 99186,
+    "flat": 61907
+  },
+  {
+    "date": "2025-12-15",
+    "correct": 21860,
+    "directional": 36584,
+    "scored": 93003,
+    "eligible": 93003,
+    "flat": 56419
+  },
+  {
+    "date": "2025-12-16",
+    "correct": 29019,
+    "directional": 49284,
+    "scored": 124724,
+    "eligible": 124724,
+    "flat": 75440
+  },
+  {
+    "date": "2025-12-17",
+    "correct": 21396,
+    "directional": 34027,
+    "scored": 86556,
+    "eligible": 86556,
+    "flat": 52529
+  },
+  {
+    "date": "2025-12-18",
+    "correct": 17199,
+    "directional": 27165,
+    "scored": 70254,
+    "eligible": 70255,
+    "flat": 43089
+  },
+  {
+    "date": "2025-12-19",
+    "correct": 16249,
+    "directional": 26766,
+    "scored": 76216,
+    "eligible": 76216,
+    "flat": 49450
+  },
+  {
+    "date": "2025-12-22",
+    "correct": 18075,
+    "directional": 30185,
+    "scored": 81823,
+    "eligible": 81823,
+    "flat": 51638
+  },
+  {
+    "date": "2025-12-23",
+    "correct": 17582,
+    "directional": 29184,
+    "scored": 83332,
+    "eligible": 83332,
+    "flat": 54148
+  },
+  {
+    "date": "2025-12-24",
+    "correct": 19673,
+    "directional": 32036,
+    "scored": 92053,
+    "eligible": 92053,
+    "flat": 60017
+  },
+  {
+    "date": "2025-12-25",
+    "correct": 18814,
+    "directional": 30988,
+    "scored": 90961,
+    "eligible": 90961,
+    "flat": 59973
+  },
+  {
+    "date": "2025-12-26",
+    "correct": 34416,
+    "directional": 60958,
+    "scored": 143342,
+    "eligible": 143342,
+    "flat": 82384
+  },
+  {
+    "date": "2025-12-29",
+    "correct": 20275,
+    "directional": 33894,
+    "scored": 90936,
+    "eligible": 90936,
+    "flat": 57042
+  },
+  {
+    "date": "2025-12-30",
+    "correct": 19623,
+    "directional": 32160,
+    "scored": 90158,
+    "eligible": 90158,
+    "flat": 57998
+  },
+  {
+    "date": "2025-12-31",
+    "correct": 13962,
+    "directional": 22756,
+    "scored": 66338,
+    "eligible": 66338,
+    "flat": 43582
+  },
+  {
+    "date": "2026-01-05",
+    "correct": 16961,
+    "directional": 28274,
+    "scored": 76898,
+    "eligible": 76898,
+    "flat": 48624
+  },
+  {
+    "date": "2026-01-06",
+    "correct": 21903,
+    "directional": 36506,
+    "scored": 99782,
+    "eligible": 99782,
+    "flat": 63276
+  },
+  {
+    "date": "2026-01-07",
+    "correct": 18913,
+    "directional": 31280,
+    "scored": 87658,
+    "eligible": 87658,
+    "flat": 56378
+  },
+  {
+    "date": "2026-01-08",
+    "correct": 22049,
+    "directional": 37288,
+    "scored": 97066,
+    "eligible": 97066,
+    "flat": 59778
+  },
+  {
+    "date": "2026-01-09",
+    "correct": 25808,
+    "directional": 43510,
+    "scored": 111269,
+    "eligible": 111269,
+    "flat": 67759
+  },
+  {
+    "date": "2026-01-12",
+    "correct": 25763,
+    "directional": 44522,
+    "scored": 111950,
+    "eligible": 111950,
+    "flat": 67428
+  },
+  {
+    "date": "2026-01-13",
+    "correct": 18923,
+    "directional": 30950,
+    "scored": 85999,
+    "eligible": 85999,
+    "flat": 55049
+  },
+  {
+    "date": "2026-01-14",
+    "correct": 26773,
+    "directional": 43569,
+    "scored": 108586,
+    "eligible": 108586,
+    "flat": 65017
+  },
+  {
+    "date": "2026-01-15",
+    "correct": 24741,
+    "directional": 42031,
+    "scored": 99502,
+    "eligible": 99503,
+    "flat": 57471
+  },
+  {
+    "date": "2026-01-16",
+    "correct": 20665,
+    "directional": 34660,
+    "scored": 94188,
+    "eligible": 94188,
+    "flat": 59528
+  },
+  {
+    "date": "2026-01-19",
+    "correct": 18070,
+    "directional": 30080,
+    "scored": 80544,
+    "eligible": 80544,
+    "flat": 50464
+  },
+  {
+    "date": "2026-01-20",
+    "correct": 24459,
+    "directional": 41468,
+    "scored": 109302,
+    "eligible": 109302,
+    "flat": 67834
+  },
+  {
+    "date": "2026-01-21",
+    "correct": 25723,
+    "directional": 43537,
+    "scored": 112401,
+    "eligible": 112401,
+    "flat": 68864
+  },
+  {
+    "date": "2026-01-22",
+    "correct": 21928,
+    "directional": 37307,
+    "scored": 98981,
+    "eligible": 98981,
+    "flat": 61674
+  },
+  {
+    "date": "2026-01-23",
+    "correct": 19044,
+    "directional": 31525,
+    "scored": 87465,
+    "eligible": 87465,
+    "flat": 55940
+  },
+  {
+    "date": "2026-01-26",
+    "correct": 21469,
+    "directional": 36306,
+    "scored": 93105,
+    "eligible": 93105,
+    "flat": 56799
+  },
+  {
+    "date": "2026-01-27",
+    "correct": 19713,
+    "directional": 32329,
+    "scored": 89430,
+    "eligible": 89430,
+    "flat": 57101
+  },
+  {
+    "date": "2026-01-28",
+    "correct": 25940,
+    "directional": 43829,
+    "scored": 113680,
+    "eligible": 113680,
+    "flat": 69851
+  },
+  {
+    "date": "2026-01-29",
+    "correct": 16490,
+    "directional": 26561,
+    "scored": 77079,
+    "eligible": 77079,
+    "flat": 50518
+  },
+  {
+    "date": "2026-01-30",
+    "correct": 13425,
+    "directional": 21899,
+    "scored": 64972,
+    "eligible": 64972,
+    "flat": 43073
+  },
+  {
+    "date": "2026-02-02",
+    "correct": 24483,
+    "directional": 42155,
+    "scored": 106321,
+    "eligible": 106321,
+    "flat": 64166
+  },
+  {
+    "date": "2026-02-03",
+    "correct": 17472,
+    "directional": 28516,
+    "scored": 79924,
+    "eligible": 79924,
+    "flat": 51408
+  },
+  {
+    "date": "2026-02-04",
+    "correct": 22463,
+    "directional": 37741,
+    "scored": 100099,
+    "eligible": 100099,
+    "flat": 62358
+  },
+  {
+    "date": "2026-02-05",
+    "correct": 21171,
+    "directional": 35175,
+    "scored": 93390,
+    "eligible": 93390,
+    "flat": 58215
+  },
+  {
+    "date": "2026-02-06",
+    "correct": 22642,
+    "directional": 38617,
+    "scored": 100498,
+    "eligible": 100498,
+    "flat": 61881
+  },
+  {
+    "date": "2026-02-09",
+    "correct": 13033,
+    "directional": 21270,
+    "scored": 61503,
+    "eligible": 61503,
+    "flat": 40233
+  },
+  {
+    "date": "2026-02-10",
+    "correct": 21317,
+    "directional": 34839,
+    "scored": 95758,
+    "eligible": 95758,
+    "flat": 60919
+  },
+  {
+    "date": "2026-02-11",
+    "correct": 23037,
+    "directional": 38919,
+    "scored": 100371,
+    "eligible": 100371,
+    "flat": 61452
+  },
+  {
+    "date": "2026-02-12",
+    "correct": 12440,
+    "directional": 18960,
+    "scored": 48999,
+    "eligible": 48999,
+    "flat": 30039
+  },
+  {
+    "date": "2026-02-13",
+    "correct": 10686,
+    "directional": 16816,
+    "scored": 49002,
+    "eligible": 49003,
+    "flat": 32186
+  },
+  {
+    "date": "2026-02-23",
+    "correct": 9037,
+    "directional": 15043,
+    "scored": 44600,
+    "eligible": 44600,
+    "flat": 29557
+  },
+  {
+    "date": "2026-02-24",
+    "correct": 11451,
+    "directional": 18341,
+    "scored": 60782,
+    "eligible": 60782,
+    "flat": 42441
+  },
+  {
+    "date": "2026-02-25",
+    "correct": 14750,
+    "directional": 24293,
+    "scored": 75047,
+    "eligible": 75047,
+    "flat": 50754
+  },
+  {
+    "date": "2026-02-26",
+    "correct": 15415,
+    "directional": 25321,
+    "scored": 77004,
+    "eligible": 77004,
+    "flat": 51683
+  },
+  {
+    "date": "2026-02-27",
+    "correct": 15538,
+    "directional": 25200,
+    "scored": 73357,
+    "eligible": 73357,
+    "flat": 48157
+  },
+  {
+    "date": "2026-03-02",
+    "correct": 19532,
+    "directional": 32582,
+    "scored": 86853,
+    "eligible": 86853,
+    "flat": 54271
+  },
+  {
+    "date": "2026-03-03",
+    "correct": 26403,
+    "directional": 46675,
+    "scored": 117259,
+    "eligible": 117259,
+    "flat": 70584
+  },
+  {
+    "date": "2026-03-04",
+    "correct": 31270,
+    "directional": 54813,
+    "scored": 131784,
+    "eligible": 131784,
+    "flat": 76971
+  },
+  {
+    "date": "2026-03-05",
+    "correct": 26467,
+    "directional": 47527,
+    "scored": 115102,
+    "eligible": 115102,
+    "flat": 67575
+  },
+  {
+    "date": "2026-03-06",
+    "correct": 30362,
+    "directional": 53217,
+    "scored": 132421,
+    "eligible": 132421,
+    "flat": 79204
+  },
+  {
+    "date": "2026-03-09",
+    "correct": 24856,
+    "directional": 48201,
+    "scored": 105070,
+    "eligible": 105070,
+    "flat": 56869
+  },
+  {
+    "date": "2026-03-10",
+    "correct": 36502,
+    "directional": 66524,
+    "scored": 149704,
+    "eligible": 149704,
+    "flat": 83180
+  },
+  {
+    "date": "2026-03-11",
+    "correct": 31097,
+    "directional": 55507,
+    "scored": 135279,
+    "eligible": 135279,
+    "flat": 79772
+  },
+  {
+    "date": "2026-03-12",
+    "correct": 25330,
+    "directional": 43368,
+    "scored": 106980,
+    "eligible": 106980,
+    "flat": 63612
+  },
+  {
+    "date": "2026-03-13",
+    "correct": 28553,
+    "directional": 49253,
+    "scored": 121619,
+    "eligible": 121619,
+    "flat": 72366
+  },
+  {
+    "date": "2026-03-16",
+    "correct": 22350,
+    "directional": 37422,
+    "scored": 95075,
+    "eligible": 95075,
+    "flat": 57653
+  },
+  {
+    "date": "2026-03-17",
+    "correct": 25349,
+    "directional": 43875,
+    "scored": 106981,
+    "eligible": 106981,
+    "flat": 63106
+  },
+  {
+    "date": "2026-03-18",
+    "correct": 29382,
+    "directional": 49395,
+    "scored": 122136,
+    "eligible": 122136,
+    "flat": 72741
+  },
+  {
+    "date": "2026-03-19",
+    "correct": 25677,
+    "directional": 43080,
+    "scored": 101637,
+    "eligible": 101638,
+    "flat": 58557
+  },
+  {
+    "date": "2026-03-20",
+    "correct": 26427,
+    "directional": 44932,
+    "scored": 116628,
+    "eligible": 116628,
+    "flat": 71696
+  },
+  {
+    "date": "2026-03-23",
+    "correct": 29203,
+    "directional": 50082,
+    "scored": 124043,
+    "eligible": 124043,
+    "flat": 73961
+  },
+  {
+    "date": "2026-03-24",
+    "correct": 25463,
+    "directional": 43148,
+    "scored": 112138,
+    "eligible": 112138,
+    "flat": 68990
+  },
+  {
+    "date": "2026-03-25",
+    "correct": 20554,
+    "directional": 33229,
+    "scored": 93257,
+    "eligible": 93257,
+    "flat": 60028
+  },
+  {
+    "date": "2026-03-26",
+    "correct": 19554,
+    "directional": 31135,
+    "scored": 87951,
+    "eligible": 87951,
+    "flat": 56816
+  },
+  {
+    "date": "2026-03-27",
+    "correct": 22429,
+    "directional": 36364,
+    "scored": 100384,
+    "eligible": 100384,
+    "flat": 64020
+  },
+  {
+    "date": "2026-03-30",
+    "correct": 27388,
+    "directional": 45661,
+    "scored": 120386,
+    "eligible": 120386,
+    "flat": 74725
+  },
+  {
+    "date": "2026-03-31",
+    "correct": 25177,
+    "directional": 40522,
+    "scored": 109106,
+    "eligible": 109106,
+    "flat": 68584
+  },
+  {
+    "date": "2026-04-01",
+    "correct": 18153,
+    "directional": 29789,
+    "scored": 81796,
+    "eligible": 81796,
+    "flat": 52007
+  },
+  {
+    "date": "2026-04-02",
+    "correct": 18960,
+    "directional": 30668,
+    "scored": 85568,
+    "eligible": 85568,
+    "flat": 54900
+  },
+  {
+    "date": "2026-04-03",
+    "correct": 18009,
+    "directional": 28558,
+    "scored": 84412,
+    "eligible": 84412,
+    "flat": 55854
+  },
+  {
+    "date": "2026-04-06",
+    "correct": 24819,
+    "directional": 40209,
+    "scored": 110808,
+    "eligible": 110808,
+    "flat": 70599
+  },
+  {
+    "date": "2026-04-07",
+    "correct": 22881,
+    "directional": 36347,
+    "scored": 105621,
+    "eligible": 105621,
+    "flat": 69274
+  },
+  {
+    "date": "2026-04-08",
+    "correct": 26119,
+    "directional": 42077,
+    "scored": 119274,
+    "eligible": 119274,
+    "flat": 77197
+  },
+  {
+    "date": "2026-04-09",
+    "correct": 23025,
+    "directional": 36480,
+    "scored": 105641,
+    "eligible": 105641,
+    "flat": 69161
+  },
+  {
+    "date": "2026-04-10",
+    "correct": 19779,
+    "directional": 31978,
+    "scored": 91395,
+    "eligible": 91395,
+    "flat": 59417
+  },
+  {
+    "date": "2026-04-13",
+    "correct": 20332,
+    "directional": 32617,
+    "scored": 92935,
+    "eligible": 92935,
+    "flat": 60318
+  },
+  {
+    "date": "2026-04-14",
+    "correct": 19203,
+    "directional": 30590,
+    "scored": 90164,
+    "eligible": 90164,
+    "flat": 59574
+  },
+  {
+    "date": "2026-04-15",
+    "correct": 16144,
+    "directional": 24476,
+    "scored": 70629,
+    "eligible": 70629,
+    "flat": 46153
+  },
+  {
+    "date": "2026-04-16",
+    "correct": 14735,
+    "directional": 22972,
+    "scored": 69045,
+    "eligible": 69046,
+    "flat": 46073
+  },
+  {
+    "date": "2026-04-17",
+    "correct": 21724,
+    "directional": 35265,
+    "scored": 102501,
+    "eligible": 102501,
+    "flat": 67236
+  },
+  {
+    "date": "2026-04-20",
+    "correct": 17114,
+    "directional": 27876,
+    "scored": 82912,
+    "eligible": 82912,
+    "flat": 55036
+  },
+  {
+    "date": "2026-04-21",
+    "correct": 16857,
+    "directional": 26822,
+    "scored": 83930,
+    "eligible": 83930,
+    "flat": 57108
+  },
+  {
+    "date": "2026-04-22",
+    "correct": 26821,
+    "directional": 44389,
+    "scored": 129209,
+    "eligible": 129209,
+    "flat": 84820
+  },
+  {
+    "date": "2026-04-23",
+    "correct": 32021,
+    "directional": 52470,
+    "scored": 144170,
+    "eligible": 144170,
+    "flat": 91700
+  },
+  {
+    "date": "2026-04-24",
+    "correct": 23361,
+    "directional": 37857,
+    "scored": 109308,
+    "eligible": 109308,
+    "flat": 71451
+  },
+  {
+    "date": "2026-04-28",
+    "correct": 20938,
+    "directional": 33635,
+    "scored": 101804,
+    "eligible": 101804,
+    "flat": 68169
+  },
+  {
+    "date": "2026-04-29",
+    "correct": 16252,
+    "directional": 25727,
+    "scored": 74450,
+    "eligible": 74450,
+    "flat": 48723
+  },
+  {
+    "date": "2026-05-04",
+    "correct": 23049,
+    "directional": 37380,
+    "scored": 106882,
+    "eligible": 106882,
+    "flat": 69502
+  },
+  {
+    "date": "2026-05-05",
+    "correct": 21650,
+    "directional": 35248,
+    "scored": 103262,
+    "eligible": 103262,
+    "flat": 68014
+  },
+  {
+    "date": "2026-05-06",
+    "correct": 19175,
+    "directional": 30501,
+    "scored": 88955,
+    "eligible": 88955,
+    "flat": 58454
+  },
+  {
+    "date": "2026-05-07",
+    "correct": 24532,
+    "directional": 39574,
+    "scored": 112012,
+    "eligible": 112012,
+    "flat": 72438
+  },
+  {
+    "date": "2026-05-08",
+    "correct": 18763,
+    "directional": 30362,
+    "scored": 87991,
+    "eligible": 87991,
+    "flat": 57629
+  },
+  {
+    "date": "2026-05-11",
+    "correct": 19445,
+    "directional": 31690,
+    "scored": 91110,
+    "eligible": 91110,
+    "flat": 59420
+  },
+  {
+    "date": "2026-05-12",
+    "correct": 18943,
+    "directional": 30462,
+    "scored": 88253,
+    "eligible": 88253,
+    "flat": 57791
+  },
+  {
+    "date": "2026-05-13",
+    "correct": 24163,
+    "directional": 39005,
+    "scored": 110549,
+    "eligible": 110549,
+    "flat": 71544
+  },
+  {
+    "date": "2026-05-14",
+    "correct": 22306,
+    "directional": 36104,
+    "scored": 106158,
+    "eligible": 106158,
+    "flat": 70054
+  },
+  {
+    "date": "2026-05-15",
+    "correct": 17398,
+    "directional": 28026,
+    "scored": 81292,
+    "eligible": 81292,
+    "flat": 53266
+  },
+  {
+    "date": "2026-05-18",
+    "correct": 17172,
+    "directional": 27583,
+    "scored": 83666,
+    "eligible": 83666,
+    "flat": 56083
+  },
+  {
+    "date": "2026-05-19",
+    "correct": 21294,
+    "directional": 33974,
+    "scored": 98882,
+    "eligible": 98882,
+    "flat": 64908
+  },
+  {
+    "date": "2026-05-20",
+    "correct": 25590,
+    "directional": 40974,
+    "scored": 113140,
+    "eligible": 113140,
+    "flat": 72166
+  },
+  {
+    "date": "2026-05-21",
+    "correct": 16282,
+    "directional": 26093,
+    "scored": 72076,
+    "eligible": 72077,
+    "flat": 45983
+  },
+  {
+    "date": "2026-05-22",
+    "correct": 22260,
+    "directional": 36289,
+    "scored": 102110,
+    "eligible": 102110,
+    "flat": 65821
+  },
+  {
+    "date": "2026-05-25",
+    "correct": 15135,
+    "directional": 24056,
+    "scored": 73951,
+    "eligible": 73951,
+    "flat": 49895
+  },
+  {
+    "date": "2026-05-26",
+    "correct": 13536,
+    "directional": 21504,
+    "scored": 66959,
+    "eligible": 66959,
+    "flat": 45455
+  },
+  {
+    "date": "2026-05-27",
+    "correct": 16279,
+    "directional": 26416,
+    "scored": 82730,
+    "eligible": 82730,
+    "flat": 56314
+  },
+  {
+    "date": "2026-05-28",
+    "correct": 16218,
+    "directional": 26043,
+    "scored": 83174,
+    "eligible": 83174,
+    "flat": 57131
+  },
+  {
+    "date": "2026-05-29",
+    "correct": 16444,
+    "directional": 26530,
+    "scored": 83500,
+    "eligible": 83500,
+    "flat": 56970
+  },
+  {
+    "date": "2026-06-01",
+    "correct": 13290,
+    "directional": 21385,
+    "scored": 67285,
+    "eligible": 67285,
+    "flat": 45900
+  },
+  {
+    "date": "2026-06-02",
+    "correct": 15350,
+    "directional": 24530,
+    "scored": 75467,
+    "eligible": 75467,
+    "flat": 50937
+  },
+  {
+    "date": "2026-06-03",
+    "correct": 17574,
+    "directional": 29006,
+    "scored": 85556,
+    "eligible": 85556,
+    "flat": 56550
+  },
+  {
+    "date": "2026-06-04",
+    "correct": 16339,
+    "directional": 26041,
+    "scored": 78410,
+    "eligible": 78410,
+    "flat": 52369
+  },
+  {
+    "date": "2026-06-05",
+    "correct": 11611,
+    "directional": 18031,
+    "scored": 57754,
+    "eligible": 57754,
+    "flat": 39723
+  },
+  {
+    "date": "2026-06-08",
+    "correct": 15898,
+    "directional": 26018,
+    "scored": 79313,
+    "eligible": 79313,
+    "flat": 53295
+  },
+  {
+    "date": "2026-06-09",
+    "correct": 15260,
+    "directional": 23911,
+    "scored": 75569,
+    "eligible": 75569,
+    "flat": 51658
+  },
+  {
+    "date": "2026-06-10",
+    "correct": 14605,
+    "directional": 23659,
+    "scored": 73957,
+    "eligible": 73957,
+    "flat": 50298
+  },
+  {
+    "date": "2026-06-11",
+    "correct": 12367,
+    "directional": 19515,
+    "scored": 63846,
+    "eligible": 63846,
+    "flat": 44331
+  },
+  {
+    "date": "2026-06-12",
+    "correct": 15760,
+    "directional": 25722,
+    "scored": 81308,
+    "eligible": 81308,
+    "flat": 55586
+  },
+  {
+    "date": "2026-06-15",
+    "correct": 17244,
+    "directional": 27667,
+    "scored": 82903,
+    "eligible": 82903,
+    "flat": 55236
+  },
+  {
+    "date": "2026-06-16",
+    "correct": 11168,
+    "directional": 17586,
+    "scored": 54828,
+    "eligible": 54828,
+    "flat": 37242
+  },
+  {
+    "date": "2026-06-17",
+    "correct": 14927,
+    "directional": 22939,
+    "scored": 70241,
+    "eligible": 70241,
+    "flat": 47302
+  },
+  {
+    "date": "2026-06-18",
+    "correct": 10974,
+    "directional": 17229,
+    "scored": 53875,
+    "eligible": 53876,
+    "flat": 36646
+  },
+  {
+    "date": "2026-06-19",
+    "correct": 12856,
+    "directional": 20491,
+    "scored": 64561,
+    "eligible": 64561,
+    "flat": 44070
+  },
+  {
+    "date": "2026-06-22",
+    "correct": 11546,
+    "directional": 18574,
+    "scored": 62438,
+    "eligible": 62438,
+    "flat": 43864
+  },
+  {
+    "date": "2026-06-23",
+    "correct": 16044,
+    "directional": 25613,
+    "scored": 80212,
+    "eligible": 80212,
+    "flat": 54599
+  },
+  {
+    "date": "2026-06-24",
+    "correct": 15877,
+    "directional": 25485,
+    "scored": 78610,
+    "eligible": 78610,
+    "flat": 53125
+  },
+  {
+    "date": "2026-06-25",
+    "correct": 10736,
+    "directional": 17093,
+    "scored": 54071,
+    "eligible": 54071,
+    "flat": 36978
+  },
+  {
+    "date": "2026-06-26",
+    "correct": 14520,
+    "directional": 22795,
+    "scored": 73021,
+    "eligible": 73021,
+    "flat": 50226
+  },
+  {
+    "date": "2026-06-29",
+    "correct": 10363,
+    "directional": 16766,
+    "scored": 52006,
+    "eligible": 52006,
+    "flat": 35240
+  },
+  {
+    "date": "2026-06-30",
+    "correct": 9818,
+    "directional": 15580,
+    "scored": 50979,
+    "eligible": 50979,
+    "flat": 35399
+  },
+  {
+    "date": "2026-07-01",
+    "correct": 10357,
+    "directional": 16237,
+    "scored": 53220,
+    "eligible": 53220,
+    "flat": 36983
+  },
+  {
+    "date": "2026-07-02",
+    "correct": 11816,
+    "directional": 18189,
+    "scored": 58280,
+    "eligible": 58280,
+    "flat": 40091
+  },
+  {
+    "date": "2026-07-03",
+    "correct": 11742,
+    "directional": 18588,
+    "scored": 60031,
+    "eligible": 60031,
+    "flat": 41443
+  },
+  {
+    "date": "2026-07-06",
+    "correct": 12944,
+    "directional": 20711,
+    "scored": 63750,
+    "eligible": 63750,
+    "flat": 43039
+  },
+  {
+    "date": "2026-07-07",
+    "correct": 13089,
+    "directional": 21354,
+    "scored": 64301,
+    "eligible": 64301,
+    "flat": 42947
+  },
+  {
+    "date": "2026-07-08",
+    "correct": 14761,
+    "directional": 23639,
+    "scored": 73758,
+    "eligible": 73758,
+    "flat": 50119
+  },
+  {
+    "date": "2026-07-09",
+    "correct": 10618,
+    "directional": 16633,
+    "scored": 51949,
+    "eligible": 51949,
+    "flat": 35316
+  },
+  {
+    "date": "2026-07-10",
+    "correct": 12005,
+    "directional": 19222,
+    "scored": 59259,
+    "eligible": 59259,
+    "flat": 40037
+  },
+  {
+    "date": "2026-07-13",
+    "correct": 16775,
+    "directional": 27451,
+    "scored": 80496,
+    "eligible": 80496,
+    "flat": 53045
+  },
+  {
+    "date": "2026-07-14",
+    "correct": 20635,
+    "directional": 33592,
+    "scored": 95306,
+    "eligible": 95306,
+    "flat": 61714
+  },
+  {
+    "date": "2026-07-15",
+    "correct": 24307,
+    "directional": 38942,
+    "scored": 102443,
+    "eligible": 102444,
+    "flat": 63501
+  },
+  {
+    "date": "2026-07-17",
+    "correct": 11857,
+    "directional": 19250,
+    "scored": 59019,
+    "eligible": 59019,
+    "flat": 39769
+  },
+  {
+    "date": "2026-07-20",
+    "correct": 21781,
+    "directional": 36507,
+    "scored": 102638,
+    "eligible": 102638,
+    "flat": 66131
+  },
+  {
+    "date": "2026-07-21",
+    "correct": 22569,
+    "directional": 37436,
+    "scored": 103148,
+    "eligible": 103148,
+    "flat": 65712
+  },
+  {
+    "date": "2026-07-22",
+    "correct": 29830,
+    "directional": 51318,
+    "scored": 131682,
+    "eligible": 131682,
+    "flat": 80364
+  },
+  {
+    "date": "2026-07-23",
+    "correct": 30678,
+    "directional": 52264,
+    "scored": 133390,
+    "eligible": 133390,
+    "flat": 81126
+  },
+  {
+    "date": "2026-07-24",
+    "correct": 22855,
+    "directional": 37661,
+    "scored": 98743,
+    "eligible": 98743,
+    "flat": 61082
+  },
+  {
+    "date": "2026-07-27",
+    "correct": 23031,
+    "directional": 38901,
+    "scored": 105529,
+    "eligible": 105529,
+    "flat": 66628
+  },
+  {
+    "date": "2026-07-28",
+    "correct": 26883,
+    "directional": 45035,
+    "scored": 121487,
+    "eligible": 121487,
+    "flat": 76452
+  },
+  {
+    "date": "2026-07-29",
+    "correct": 22013,
+    "directional": 35977,
+    "scored": 99522,
+    "eligible": 99522,
+    "flat": 63545
+  },
+  {
+    "date": "2026-07-30",
+    "correct": 21457,
+    "directional": 35107,
+    "scored": 101170,
+    "eligible": 101170,
+    "flat": 66063
+  },
+  {
+    "date": "2026-07-31",
+    "correct": 18488,
+    "directional": 29825,
+    "scored": 85224,
+    "eligible": 85224,
+    "flat": 55399
+  },
+  {
+    "date": "2026-08-03",
+    "correct": 20447,
+    "directional": 33254,
+    "scored": 93404,
+    "eligible": 93404,
+    "flat": 60150
+  },
+  {
+    "date": "2026-08-04",
+    "correct": 18349,
+    "directional": 29312,
+    "scored": 85288,
+    "eligible": 85288,
+    "flat": 55976
+  },
+  {
+    "date": "2026-08-05",
+    "correct": 20442,
+    "directional": 33193,
+    "scored": 96767,
+    "eligible": 96767,
+    "flat": 63574
+  },
+  {
+    "date": "2026-08-06",
+    "correct": 21786,
+    "directional": 34791,
+    "scored": 99426,
+    "eligible": 99426,
+    "flat": 64635
+  },
+  {
+    "date": "2026-08-07",
+    "correct": 22198,
+    "directional": 36502,
+    "scored": 103730,
+    "eligible": 103730,
+    "flat": 67228
+  },
+  {
+    "date": "2026-08-10",
+    "correct": 23674,
+    "directional": 39922,
+    "scored": 110589,
+    "eligible": 110589,
+    "flat": 70667
+  },
+  {
+    "date": "2026-08-11",
+    "correct": 22412,
+    "directional": 36718,
+    "scored": 102912,
+    "eligible": 102912,
+    "flat": 66194
+  },
+  {
+    "date": "2026-08-12",
+    "correct": 22613,
+    "directional": 36987,
+    "scored": 104696,
+    "eligible": 104696,
+    "flat": 67709
+  },
+  {
+    "date": "2026-08-13",
+    "correct": 20982,
+    "directional": 33861,
+    "scored": 97841,
+    "eligible": 97841,
+    "flat": 63980
+  },
+  {
+    "date": "2026-08-14",
+    "correct": 29800,
+    "directional": 49468,
+    "scored": 133343,
+    "eligible": 133343,
+    "flat": 83875
+  },
+  {
+    "date": "2026-08-17",
+    "correct": 21450,
+    "directional": 35443,
+    "scored": 96275,
+    "eligible": 96275,
+    "flat": 60832
+  },
+  {
+    "date": "2026-08-18",
+    "correct": 24019,
+    "directional": 39161,
+    "scored": 107150,
+    "eligible": 107150,
+    "flat": 67989
+  },
+  {
+    "date": "2026-08-20",
+    "correct": 19874,
+    "directional": 31870,
+    "scored": 86599,
+    "eligible": 86600,
+    "flat": 54729
+  },
+  {
+    "date": "2026-08-21",
+    "correct": 25781,
+    "directional": 42648,
+    "scored": 121998,
+    "eligible": 121998,
+    "flat": 79350
+  },
+  {
+    "date": "2026-08-24",
+    "correct": 20371,
+    "directional": 33866,
+    "scored": 92930,
+    "eligible": 92930,
+    "flat": 59064
+  },
+  {
+    "date": "2026-08-25",
+    "correct": 23797,
+    "directional": 39083,
+    "scored": 112380,
+    "eligible": 112380,
+    "flat": 73297
+  },
+  {
+    "date": "2026-08-26",
+    "correct": 24457,
+    "directional": 40583,
+    "scored": 114388,
+    "eligible": 114388,
+    "flat": 73805
+  },
+  {
+    "date": "2026-08-27",
+    "correct": 19304,
+    "directional": 31718,
+    "scored": 90312,
+    "eligible": 90312,
+    "flat": 58594
+  },
+  {
+    "date": "2026-08-28",
+    "correct": 19465,
+    "directional": 32420,
+    "scored": 92863,
+    "eligible": 92863,
+    "flat": 60443
+  },
+  {
+    "date": "2026-09-03",
+    "correct": 22315,
+    "directional": 36835,
+    "scored": 104148,
+    "eligible": 104148,
+    "flat": 67313
+  },
+  {
+    "date": "2026-09-04",
+    "correct": 20865,
+    "directional": 34235,
+    "scored": 98723,
+    "eligible": 98723,
+    "flat": 64488
+  },
+  {
+    "date": "2026-09-07",
+    "correct": 21846,
+    "directional": 36355,
+    "scored": 104610,
+    "eligible": 104610,
+    "flat": 68255
+  },
+  {
+    "date": "2026-09-08",
+    "correct": 18554,
+    "directional": 29851,
+    "scored": 85586,
+    "eligible": 85586,
+    "flat": 55735
+  },
+  {
+    "date": "2026-09-09",
+    "correct": 18678,
+    "directional": 30360,
+    "scored": 89618,
+    "eligible": 89618,
+    "flat": 59258
+  },
+  {
+    "date": "2026-09-10",
+    "correct": 19813,
+    "directional": 32187,
+    "scored": 95259,
+    "eligible": 95259,
+    "flat": 63072
+  },
+  {
+    "date": "2026-09-11",
+    "correct": 20642,
+    "directional": 33660,
+    "scored": 97659,
+    "eligible": 97659,
+    "flat": 63999
+  },
+  {
+    "date": "2026-09-14",
+    "correct": 21939,
+    "directional": 35846,
+    "scored": 102764,
+    "eligible": 102764,
+    "flat": 66918
+  },
+  {
+    "date": "2026-09-15",
+    "correct": 19932,
+    "directional": 32486,
+    "scored": 95703,
+    "eligible": 95703,
+    "flat": 63217
+  },
+  {
+    "date": "2026-09-16",
+    "correct": 17638,
+    "directional": 27906,
+    "scored": 79559,
+    "eligible": 79559,
+    "flat": 51653
+  },
+  {
+    "date": "2026-09-17",
+    "correct": 22042,
+    "directional": 36230,
+    "scored": 101742,
+    "eligible": 101743,
+    "flat": 65512
+  },
+  {
+    "date": "2026-09-18",
+    "correct": 18559,
+    "directional": 29536,
+    "scored": 89021,
+    "eligible": 89021,
+    "flat": 59485
+  },
+  {
+    "date": "2026-09-21",
+    "correct": 22748,
+    "directional": 37470,
+    "scored": 109102,
+    "eligible": 109102,
+    "flat": 71632
+  },
+  {
+    "date": "2026-09-22",
+    "correct": 26484,
+    "directional": 43276,
+    "scored": 124740,
+    "eligible": 124740,
+    "flat": 81464
+  },
+  {
+    "date": "2026-09-23",
+    "correct": 25024,
+    "directional": 40406,
+    "scored": 119839,
+    "eligible": 119839,
+    "flat": 79433
+  },
+  {
+    "date": "2026-09-24",
+    "correct": 17653,
+    "directional": 28742,
+    "scored": 84786,
+    "eligible": 84786,
+    "flat": 56044
+  },
+  {
+    "date": "2026-09-25",
+    "correct": 21114,
+    "directional": 34292,
+    "scored": 103475,
+    "eligible": 103475,
+    "flat": 69183
+  },
+  {
+    "date": "2026-09-28",
+    "correct": 17659,
+    "directional": 28948,
+    "scored": 87241,
+    "eligible": 87241,
+    "flat": 58293
+  },
+  {
+    "date": "2026-09-29",
+    "correct": 17873,
+    "directional": 28635,
+    "scored": 88804,
+    "eligible": 88804,
+    "flat": 60169
+  },
+  {
+    "date": "2026-09-30",
+    "correct": 18868,
+    "directional": 30342,
+    "scored": 94642,
+    "eligible": 94642,
+    "flat": 64300
+  },
+  {
+    "date": "2026-10-01",
+    "correct": 20646,
+    "directional": 33245,
+    "scored": 99779,
+    "eligible": 99779,
+    "flat": 66534
+  },
+  {
+    "date": "2026-10-02",
+    "correct": 23943,
+    "directional": 39399,
+    "scored": 119031,
+    "eligible": 119031,
+    "flat": 79632
+  },
+  {
+    "date": "2026-10-05",
+    "correct": 20710,
+    "directional": 34057,
+    "scored": 103701,
+    "eligible": 103701,
+    "flat": 69644
+  },
+  {
+    "date": "2026-10-06",
+    "correct": 22091,
+    "directional": 35457,
+    "scored": 109080,
+    "eligible": 109080,
+    "flat": 73623
+  },
+  {
+    "date": "2026-10-07",
+    "correct": 23607,
+    "directional": 38444,
+    "scored": 118493,
+    "eligible": 118493,
+    "flat": 80049
+  },
+  {
+    "date": "2026-10-08",
+    "correct": 22712,
+    "directional": 36717,
+    "scored": 111192,
+    "eligible": 111192,
+    "flat": 74475
+  },
+  {
+    "date": "2026-10-09",
+    "correct": 26462,
+    "directional": 42021,
+    "scored": 125805,
+    "eligible": 125805,
+    "flat": 83784
+  },
+  {
+    "date": "2026-10-12",
+    "correct": 16890,
+    "directional": 27091,
+    "scored": 80380,
+    "eligible": 80380,
+    "flat": 53289
+  },
+  {
+    "date": "2026-10-13",
+    "correct": 15507,
+    "directional": 24529,
+    "scored": 75177,
+    "eligible": 75177,
+    "flat": 50648
+  },
+  {
+    "date": "2026-10-14",
+    "correct": 14572,
+    "directional": 22688,
+    "scored": 65703,
+    "eligible": 65703,
+    "flat": 43015
+  },
+  {
+    "date": "2026-10-15",
+    "correct": 15931,
+    "directional": 24645,
+    "scored": 75349,
+    "eligible": 75350,
+    "flat": 50704
+  },
+  {
+    "date": "2026-10-16",
+    "correct": 16671,
+    "directional": 26614,
+    "scored": 85257,
+    "eligible": 85257,
+    "flat": 58643
+  },
+  {
+    "date": "2026-10-19",
+    "correct": 15752,
+    "directional": 25105,
+    "scored": 80791,
+    "eligible": 80791,
+    "flat": 55686
+  },
+  {
+    "date": "2026-10-20",
+    "correct": 18705,
+    "directional": 29614,
+    "scored": 92898,
+    "eligible": 92898,
+    "flat": 63284
+  },
+  {
+    "date": "2026-10-21",
+    "correct": 21054,
+    "directional": 33707,
+    "scored": 104962,
+    "eligible": 104962,
+    "flat": 71255
+  },
+  {
+    "date": "2026-10-22",
+    "correct": 14692,
+    "directional": 23200,
+    "scored": 75001,
+    "eligible": 75001,
+    "flat": 51801
+  },
+  {
+    "date": "2026-10-23",
+    "correct": 14858,
+    "directional": 23688,
+    "scored": 77322,
+    "eligible": 77322,
+    "flat": 53634
+  },
+  {
+    "date": "2026-10-26",
+    "correct": 16353,
+    "directional": 26322,
+    "scored": 82023,
+    "eligible": 82023,
+    "flat": 55701
+  },
+  {
+    "date": "2026-10-27",
+    "correct": 17711,
+    "directional": 27844,
+    "scored": 87939,
+    "eligible": 87939,
+    "flat": 60095
+  },
+  {
+    "date": "2026-10-28",
+    "correct": 14804,
+    "directional": 23521,
+    "scored": 75200,
+    "eligible": 75200,
+    "flat": 51679
+  },
+  {
+    "date": "2026-10-29",
+    "correct": 14586,
+    "directional": 23581,
+    "scored": 74128,
+    "eligible": 74128,
+    "flat": 50547
+  },
+  {
+    "date": "2026-10-30",
+    "correct": 13930,
+    "directional": 22259,
+    "scored": 68545,
+    "eligible": 68545,
+    "flat": 46286
+  },
+  {
+    "date": "2026-11-02",
+    "correct": 22935,
+    "directional": 37592,
+    "scored": 112977,
+    "eligible": 112977,
+    "flat": 75385
+  },
+  {
+    "date": "2026-11-03",
+    "correct": 20988,
+    "directional": 33809,
+    "scored": 98297,
+    "eligible": 98297,
+    "flat": 64488
+  },
+  {
+    "date": "2026-11-04",
+    "correct": 24613,
+    "directional": 40498,
+    "scored": 117532,
+    "eligible": 117532,
+    "flat": 77034
+  },
+  {
+    "date": "2026-11-05",
+    "correct": 16719,
+    "directional": 27404,
+    "scored": 81394,
+    "eligible": 81394,
+    "flat": 53990
+  },
+  {
+    "date": "2026-11-06",
+    "correct": 23237,
+    "directional": 38151,
+    "scored": 110501,
+    "eligible": 110501,
+    "flat": 72350
+  },
+  {
+    "date": "2026-11-09",
+    "correct": 21247,
+    "directional": 35171,
+    "scored": 103726,
+    "eligible": 103726,
+    "flat": 68555
+  },
+  {
+    "date": "2026-11-10",
+    "correct": 21099,
+    "directional": 34914,
+    "scored": 109197,
+    "eligible": 109197,
+    "flat": 74283
+  },
+  {
+    "date": "2026-11-11",
+    "correct": 17381,
+    "directional": 27978,
+    "scored": 89954,
+    "eligible": 89954,
+    "flat": 61976
+  },
+  {
+    "date": "2026-11-12",
+    "correct": 23710,
+    "directional": 38867,
+    "scored": 120416,
+    "eligible": 120416,
+    "flat": 81549
+  },
+  {
+    "date": "2026-11-13",
+    "correct": 18656,
+    "directional": 29720,
+    "scored": 94846,
+    "eligible": 94846,
+    "flat": 65126
+  },
+  {
+    "date": "2026-11-16",
+    "correct": 15928,
+    "directional": 25810,
+    "scored": 83359,
+    "eligible": 83359,
+    "flat": 57549
+  },
+  {
+    "date": "2026-11-17",
+    "correct": 17902,
+    "directional": 28659,
+    "scored": 92991,
+    "eligible": 92991,
+    "flat": 64332
+  },
+  {
+    "date": "2026-11-18",
+    "correct": 18420,
+    "directional": 28665,
+    "scored": 85498,
+    "eligible": 85498,
+    "flat": 56833
+  },
+  {
+    "date": "2026-11-19",
+    "correct": 19642,
+    "directional": 31536,
+    "scored": 90835,
+    "eligible": 90836,
+    "flat": 59299
+  },
+  {
+    "date": "2026-11-20",
+    "correct": 18938,
+    "directional": 30901,
+    "scored": 93494,
+    "eligible": 93494,
+    "flat": 62593
+  },
+  {
+    "date": "2026-11-23",
+    "correct": 25480,
+    "directional": 41887,
+    "scored": 130124,
+    "eligible": 130124,
+    "flat": 88237
+  },
+  {
+    "date": "2026-11-25",
+    "correct": 19543,
+    "directional": 31651,
+    "scored": 100187,
+    "eligible": 100187,
+    "flat": 68536
+  },
+  {
+    "date": "2026-11-26",
+    "correct": 26507,
+    "directional": 43689,
+    "scored": 136717,
+    "eligible": 136717,
+    "flat": 93028
+  },
+  {
+    "date": "2026-11-27",
+    "correct": 25093,
+    "directional": 40707,
+    "scored": 133270,
+    "eligible": 133270,
+    "flat": 92563
+  },
+  {
+    "date": "2026-11-30",
+    "correct": 23825,
+    "directional": 38818,
+    "scored": 125518,
+    "eligible": 125518,
+    "flat": 86700
+  },
+  {
+    "date": "2026-12-01",
+    "correct": 28925,
+    "directional": 46763,
+    "scored": 151419,
+    "eligible": 151419,
+    "flat": 104656
+  },
+  {
+    "date": "2026-12-02",
+    "correct": 22505,
+    "directional": 36187,
+    "scored": 118859,
+    "eligible": 118859,
+    "flat": 82672
+  },
+  {
+    "date": "2026-12-03",
+    "correct": 25344,
+    "directional": 41033,
+    "scored": 130812,
+    "eligible": 130812,
+    "flat": 89779
+  },
+  {
+    "date": "2026-12-04",
+    "correct": 22019,
+    "directional": 34925,
+    "scored": 116329,
+    "eligible": 116329,
+    "flat": 81404
+  },
+  {
+    "date": "2026-12-07",
+    "correct": 22130,
+    "directional": 35397,
+    "scored": 117165,
+    "eligible": 117165,
+    "flat": 81768
+  },
+  {
+    "date": "2026-12-08",
+    "correct": 23614,
+    "directional": 37584,
+    "scored": 125694,
+    "eligible": 125694,
+    "flat": 88110
+  },
+  {
+    "date": "2026-12-09",
+    "correct": 28486,
+    "directional": 45979,
+    "scored": 149882,
+    "eligible": 149882,
+    "flat": 103903
+  },
+  {
+    "date": "2026-12-10",
+    "correct": 21842,
+    "directional": 34352,
+    "scored": 115459,
+    "eligible": 115459,
+    "flat": 81107
+  },
+  {
+    "date": "2026-12-11",
+    "correct": 22993,
+    "directional": 36485,
+    "scored": 117962,
+    "eligible": 117963,
+    "flat": 81477
+  }
+]

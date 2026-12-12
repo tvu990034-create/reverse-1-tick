@@ -1,7 +1,13 @@
-# Data Quality Audit — Initial Workspace Review
+# Data Quality Audit — Downloaded HF Tick Archive
 
-**Status: NOT RUN on raw rows.** There are no historical trade files in `data/raw/` in this execution environment. Therefore counts of duplicates, out-of-order events, invalid prices, missing contracts, timezones, symbol changes, timestamp precision, and source overlap are all `N/A`, not zero.
+- Files scanned: 305
+- Rows scanned: 28,570,664
+- Non-positive/non-finite prices: 0
+- Negative/non-finite volumes: 0
+- Adjacent equal-timestamp pairs: 0
+- Duplicate full rows (no event ID supplied): 0
+- Out-of-order files: 0
+- Out-of-order adjacent pairs: 0
 
-The public HF source advertises daily compressed trade files, but advertised rows are not locally acquired rows. The source inventory records advertised claims separately from local state. DNSE requires the repository secrets and a valid derivative board ID; no API request was attempted without those configured credentials.
-
-After acquisition, run the file manifests and `scripts/audit_source_overlap.py` independently per feed. Do not promote a source to canonical until event type, exact contract identifier, timestamp timezone and ordering semantics pass review.
+Source timestamps are naive and the exporter does not document its timezone in the archive schema.
+The file-name expiry is used as exact contract identity; uploader provenance and exchange-universe completeness remain unverified.

@@ -1,99 +1,90 @@
 # Reverse-1-Tick — VN30F1M Next-Trade Direction Benchmark
 
-**This project predicts the next actual eligible matched trade, not the next second.** After observing trade event `N`, the engine emits `UP`, `DOWN`, or `FLAT` using only data available through event `N`. The canonical target is:
+This repository tests one actual next trade event ahead. After observing trade-candidate row `N`, the engine emits a prediction from information available through `N`; the target is:
 
 ```text
-target[N] = sign(price[next eligible same-contract trade] - price[N])
+target[N] = sign(price[next later row with the same exact expiry contract] - price[N])
 ```
 
-The next eligible event may share the same exchange timestamp as event `N`; deterministic sequence/source ordering resolves that case. Quote updates are not target events.
+This is not a next-second, next-millisecond, quote-update, or candle prediction. Raw daily files and per-row prediction arrays are kept outside Git and published as GitHub Actions artifacts.
 
-> **Current status (12 December 2026): scaffold and unit tests only.** No historical archive was downloaded into this execution environment, and no OOS benchmark has been run. The monthly report therefore contains `N/A`; no DA, coverage, or historical data-row result is fabricated. Local and GitHub test/security checks have passed.
+## Current verified run — 13 December 2026
 
-## Project state
+The pinned public Hugging Face archive `smtrading/VN30F1M_CSV`, revision `5a2e583e8cfc7c8601e90678f56cc0a39fc52d46`, was downloaded and scanned:
 
-| Item | Status |
-|---|---|
-| Separate GitHub repository | `tvu990034-create/reverse-1-tick` |
-| Event-level target and matching | Implemented; exact contract identity required |
-| Tick-native causal features | Implemented |
-| Monthly chronological OOS replay | Implemented; expanding training set with mature labels only |
-| Conditional DA / flat / coverage metrics | Implemented |
-| Wilson and block-bootstrap confidence intervals | Implemented |
-| Public HF downloader | Implemented, pinned revision, checkpointed manifest |
-| DNSE historical downloader | Implemented; requires GitHub Actions secrets and board ID |
-| Raw tick data locally acquired here | **0 rows** |
-| Historical OOS benchmark | **Not run — no local raw archive** |
-| Unit tests | **31 passed** locally; GitHub Actions Python 3.11/3.12 and Gitleaks checks PASS |
+| Item | Verified value |
+|---|---:|
+| Daily gzip files | 305 |
+| Candidate trade rows | 28,570,664 |
+| Compressed raw-file bytes | 107,384,731 |
+| Earliest / latest source timestamp | 2025-09-15 09:00:00.000001 — 2026-12-11 14:45:00.117963 |
+| File-name expiry identities | 16 |
+| Failed archive downloads | 0 |
+| Prediction coverage | 100.000000% |
+| Actual next same-contract row available / scored | 28,570,648 / 28,570,664 |
+| Final scoring coverage | 99.999944% |
+| Uncovered decisions | 16 (one terminal row per file-name expiry identity) |
 
-## Quick start
+### Directional results
+
+The primary classifier is trained on matured UP/DOWN labels only. Actual FLAT outcomes remain in the scoring ledger, are excluded from Conditional DA, and count as misses in all-outcome hit rate.
+
+| Evaluation period | Eligible | Scored | Conditional DA | 95% Wilson CI | 5-session block-bootstrap 95% CI |
+|---|---:|---:|---:|---:|---:|
+| Full downloaded archive (exploratory pooled) | 28,570,664 | 28,570,648 | **58.840776%** | 58.810318%–58.871227% | 56.086036%–60.800700% |
+| Development / model selection (2025-09 to 2026-02) | 9,744,000 | 9,743,994 | 54.479866% | 54.427976%–54.531745% | 47.254597%–59.991322% |
+| Chronological holdout (2026-03 to 2026-12) | 18,826,664 | 18,826,654 | **61.217989%** | 61.180501%–61.255464% | 60.511692%–61.768498% |
+
+The three-class baseline was inspected through February 2026; its FLAT-dominant collapse motivated introducing the directional-only primary variant. Therefore September 2025–February 2026 is development/selection data, not an untouched holdout. The directional-only specification was frozen after February 2026; March–December 2026 is the temporal holdout. The complete period table is in `reports/overall_report.md` and `reports/overall.json`.
+
+Full-archive counts for the primary model: 5,902,157 correct directional outcomes, 4,128,569 incorrect directional outcomes, and 18,539,922 FLAT outcomes. All-outcome hit rate is 20.658114%; FLAT outcome rate is 64.891500%. The original three-class baseline Conditional DA is 1.309008% and its all-outcome hit rate is 0.459573%.
+
+**Interpretation limit:** this is retrospective conditional next-trade price-direction accuracy on one third-party archive, not executable fill accuracy, profitability, a live result, or proof of full exchange-universe coverage. The source uploader, exchange provenance, exact event semantics, and timezone are not independently verified. `DateTime` is timezone-naive; `Asia/Ho_Chi_Minh` is an assumption for local-time interpretation. The file-name expiry `VN30F####` is used as the contract identifier but is not independently confirmed against an exchange contract master.
+
+## Historical coverage gaps
+
+The canonical downloaded source begins on 15 September 2025. There are no verified canonical trade-tick files for 2023 or 2024, or January–August 2025; those months are N/A, not zero market activity. A separate Group7 candidate reportedly spans 2021–2023 but remains quarantined because timezone and contract-roll semantics are unresolved and about 4.55% of quantity values are missing.
+
+DNSE historical acquisition has not been executed in this run. DNSE documents `GET /price/{symbol}/trades`, one-day `from`/`to` windows, pagination via `nextPageToken`, and account-specific HMAC authentication. A verified derivative `boardId` and rotated credentials configured as GitHub Actions secrets are required. The API's continuous `VN30F1M` alias must not be used to match across expiry changes without a documented exact contract field.
+
+## Reproduce
 
 ```bash
 python -m venv .venv
-# Linux/macOS
-source .venv/bin/activate
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-
+source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 pip install -r requirements-data.txt
 
-# Download public daily trade files at the pinned HF revision.
 python scripts/download_hf_archive.py
-
-# Run that source independently; do not concatenate it with another feed.
-python scripts/run_benchmark.py \\
-  --source huggingface \\
-  --start-month 2023-01 \\
-  --end-month 2026-12 \\
-  --output-dir reports/run-hf-001
+python scripts/run_benchmark_streaming.py \
+  --raw-dir data/raw/huggingface \
+  --output-dir reports/streaming-run \
+  --start-month 2023-01 \
+  --end-month 2026-12
 ```
 
-The default source timezone is `Asia/Ho_Chi_Minh`, matching the documented archive convention used by the source research. Verify it against the raw provider export before treating the result as canonical. A different verified timezone can be supplied with `--source-timezone`.
+The streaming runner processes one daily file at a time, creates causal features using current and prior rows only, freezes predictions before reading that file's next-event outcomes, and trains monthly using only labels whose next event matured before the scored month. Training is a predeclared one-in-100 source-row sample; every acquired row still receives a prediction. Each compact `.npy` array maps index zero to CSV data row 2 and is bound to the source-file SHA-256 in `overall.json`.
 
-## DNSE history
+## Security and data handling
 
-The DNSE adapter requests one local calendar day per query and follows `nextPageToken` pagination. Set these as **GitHub Actions repository secrets**, not in chat or committed files:
+Set DNSE credentials only as GitHub Actions repository secrets:
 
 - `DNSE_API_KEY`
 - `DNSE_API_SECRET`
 - `DNSE_API_VERSION`
-- `DNSE_DATE_HEADER` — the date-header name expected by the DNSE account/API configuration (for example, `X-Aux-Date` only when that is the configured header name).
+- `DNSE_DATE_HEADER`
 
-The downloader also needs the correct `--board-id` for the derivative board and the date range. An API alias such as `VN30F1M` is not automatically treated as a specific expiry contract. If the response does not contain a documented contract code, those events remain unmatched rather than being joined across a roll.
+Never paste credentials into issues, chat, workflow inputs, code, or artifacts. If a credential is exposed, revoke/rotate it immediately. Raw market data and prediction arrays are not committed to Git; the acquisition and benchmark workflows upload them as time-limited Actions artifacts.
 
-## Metrics and coverage
+## Main files
 
-- **Conditional DA** = correct / (correct + incorrect directional outcomes). FLAT outcomes are excluded from this denominator.
-- **All-outcome hit rate** = correct / all scored outcomes; FLAT outcomes count as incorrect.
-- **Flat rate** = FLAT outcomes / all scored outcomes.
-- **Prediction coverage** = generated predictions / eligible decisions.
-- **Next-tick availability** = decisions with an identifiable next same-contract trade / eligible decisions.
-- **Matched-trade coverage** = decisions with valid current and next trade prices / eligible decisions.
-- **Final scoring coverage** = successfully scored predictions / eligible OOS decisions.
+- `BENCHMARK_CONTRACT.md` — target, eligibility, ordering, metrics and integrity contract.
+- `docs/TICK_PREDICTION_PROTOCOL.md` — event-level prediction protocol.
+- `docs/DATA_SOURCES.md` — source acquisition, provenance and known limitations.
+- `reports/monthly.md`, `reports/monthly.csv`, `reports/monthly.json` — 48 monthly rows from 2023-01 through 2026-12.
+- `reports/yearly.csv`, `reports/yearly.json` — pooled yearly summaries.
+- `reports/overall_report.md`, `reports/overall.json`, `reports/overall_summary.json` — benchmark results and provenance.
+- `reports/hf_download_manifest.json` — per-file retrieval date, row count, timestamps, bytes and SHA-256.
+- `reports/data_quality_audit.md` — raw archive audit.
 
-Missing next trades, unidentified contracts, missing predictions, and invalid records must remain visible as uncovered or separately rejected records. The engine emits one prediction per eligible event; when no train history exists, its explicit cold-start prediction is `FLAT`, not a silently dropped row.
-
-The monthly report spans January 2023 through December 2026, including empty months. Overall percentages are recomputed from pooled counts, not averaged monthly percentages.
-
-## Integrity rules
-
-- Same-timestamp trades are ordered by distinct exchange sequence when every event in the group has one; otherwise original source order is retained for the entire group.
-- Do not drop repeated rows without an explicit event ID. Exact repeated IDs are deduplicated; conflicting rows with one ID fail closed.
-- Match the next trade only within the same symbol and exact expiry/contract identifier.
-- Never treat a quote update as a matched trade.
-- No interpolation, forward-fill, synthetic next tick, or fixed time-horizon substitute.
-- Fit feature scaling and the model month by month on chronological history only. Training labels must have matured strictly before that month starts.
-- The generated historical stream is a new replay; it is not represented as a previously frozen prospective prediction ledger.
-- Keep raw archives outside Git. Commit manifests, code and reports only.
-
-## Important references
-
-- [Benchmark contract](BENCHMARK_CONTRACT.md)
-- [Tick prediction protocol](docs/TICK_PREDICTION_PROTOCOL.md)
-- [Engine adaptation notes](docs/ENGINE_ADAPTATION.md)
-- [Data-source inventory and limitations](docs/DATA_SOURCES.md)
-- [Monthly report](reports/monthly.md)
-- [Initial overall report](reports/overall_report.md)
-- [Source inventory](data/manifests/source_inventory.csv)
-
-This is a research benchmark, not a live order-routing or profitability claim. Tick direction accuracy does not establish executable fill quality or net trading performance.
+The benchmark remains a research evaluation; a strong Conditional DA does not establish net trading returns after spread, fees, latency or market impact.
