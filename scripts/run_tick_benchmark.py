@@ -111,7 +111,7 @@ def canonicalize(raw: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict]:
             all_codes = sorted(symbols.dropna().unique().tolist())
             expiry_by_symbol = {}
             for code in all_codes:
-                match = re.search(r"VN30F(\\d{2})(0[1-9]|1[0-2])", code)
+                match = re.search(r"VN30F([0-9]{2})(0[1-9]|1[0-2])", code)
                 if match:
                     expiry_by_symbol[code] = _third_thursday(
                         2000 + int(match.group(1)), int(match.group(2))
