@@ -23,7 +23,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 GROUP7_URL = "https://drive.google.com/uc?id=1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf"
-HF_DATASET = "smtrading/VN30F1M"
+HF_DATASET = "smtrading/VN30F1M_CSV"
 MAX_TRAIN_SAMPLES = 250_000
 SAMPLES_PER_DAY = 1_200
 MIN_TRAIN_SAMPLES = 3_000
@@ -243,7 +243,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
     month_key = None
     model = None
     buckets = defaultdict(lambda: {
-        "model_correct": 0, "model_n": 0, "baseline_correct": 0, "baseline_n": 0,
+        "model_correct": 0, "model_n": 0, "eligible_n": 0, "baseline_correct": 0, "baseline_n": 0,
         "up": 0, "down": 0, "doji": 0, "ticks": 0, "transitions": 0,
         "session_gap_boundaries": 0, "warmup_excluded": 0, "train_n": 0,
     })
@@ -275,15 +275,16 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
         for k in ("ticks", "transitions", "doji", "up", "down", "session_gap_boundaries", "warmup_excluded"):
             bucket[k] += int(day_counts[k])
             observed[k] += int(day_counts[k])
-        if len(y) and model is not None and date_key >= "2023-01-01":
-            # Baseline and fitted model are scored on identical OOS rows.
+        if len(y) and date_key >= "2023-01-01":
+            bucket["eligible_n"] += int(len(y))
             base_correct = int((base_pred == y).sum())
             bucket["baseline_correct"] += base_correct
             bucket["baseline_n"] += int(len(y))
-            pred = model.predict(X).astype(np.int8)
-            bucket["model_correct"] += int((pred == y).sum())
-            bucket["model_n"] += int(len(y))
-            bucket["train_n"] = max(bucket["train_n"], int(sum(len(x) for x in history_y)))
+            if model is not None:
+                pred = model.predict(X).astype(np.int8)
+                bucket["model_correct"] += int((pred == y).sum())
+                bucket["model_n"] += int(len(y))
+                bucket["train_n"] = max(bucket["train_n"], int(sum(len(x) for x in history_y)))
         if len(y):
             sx, sy = sample_day(X, y, rng)
             month_samples_X.append(sx)
@@ -297,6 +298,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
         b["baseline_conditional_da_pct"] = round(100 * b["baseline_correct"] / b["baseline_n"], 4) if b["baseline_n"] else None
         month_rows.append({"month": month, **b})
     total_model_n = sum(b["model_n"] for b in buckets.values())
+    total_eligible_n = sum(b["eligible_n"] for b in buckets.values())
     total_model_correct = sum(b["model_correct"] for b in buckets.values())
     total_base_n = sum(b["baseline_n"] for b in buckets.values())
     total_base_correct = sum(b["baseline_correct"] for b in buckets.values())
@@ -310,7 +312,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
         year_rows.append({
             "year": yr,
             "model_conditional_da_pct": round(100 * b["model_correct"] / b["model_n"], 4) if b["model_n"] else None,
-            "model_coverage_pct": 100.0 if b["model_n"] else 0.0,
+            "model_coverage_pct": round(100 * b["model_n"] / b["eligible_n"], 4) if b["eligible_n"] else 0.0,
             "model_n": b["model_n"],
             "baseline_conditional_da_pct": round(100 * b["baseline_correct"] / b["baseline_n"], 4) if b["baseline_n"] else None,
             "baseline_n": b["baseline_n"],
@@ -331,7 +333,8 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
         "conditional_da_definition": "correct UP/DOWN predictions divided by non-doji eligible next-tick outcomes",
         "coverage_definition": "predictions emitted divided by non-doji eligible next-tick outcomes",
         "model_oos_conditional_da_pct": round(100 * total_model_correct / total_model_n, 4) if total_model_n else None,
-        "model_oos_coverage_pct": 100.0 if total_model_n else 0.0,
+        "model_oos_coverage_pct": round(100 * total_model_n / total_eligible_n, 4) if total_eligible_n else 0.0,
+        "model_oos_eligible_outcomes": int(total_eligible_n),
         "model_oos_predictions": int(total_model_n),
         "model_oos_correct": int(total_model_correct),
         "baseline_oos_conditional_da_pct": round(100 * total_base_correct / total_base_n, 4) if total_base_n else None,
@@ -358,40 +361,45 @@ def iter_group7_days(tmp_dir: Path):
 
 
 def iter_hf_days(tmp_dir: Path):
-    from huggingface_hub import HfApi, snapshot_download
+    from huggingface_hub import HfApi, hf_hub_download
+    import gzip
+    import io
     api = HfApi()
     files = api.list_repo_files(HF_DATASET, repo_type="dataset")
-    parquet_files = sorted(x for x in files if x.lower().endswith(".parquet") and "vn30f1m_" in x.lower())
-    if not parquet_files:
-        raise RuntimeError("Hugging Face dataset returned no daily VN30F1M parquet files")
-    local = Path(snapshot_download(
-        repo_id=HF_DATASET, repo_type="dataset",
-        allow_patterns=["*.parquet"], max_workers=8
-    ))
+    daily_files = sorted(
+        x for x in files
+        if x.lower().endswith(".csv.gz")
+        and re.search(r"VN30F\\d{4}_\\d{8}\\.csv\\.gz$", x, re.I)
+    )
+    if not daily_files:
+        raise RuntimeError("Hugging Face CSV dataset returned no daily VN30F*.csv.gz tick files")
+    def read_one(rel):
+        local_path = hf_hub_download(
+            repo_id=HF_DATASET, filename=rel, repo_type="dataset",
+            cache_dir=str(tmp_dir / "hf-cache")
+        )
+        with gzip.open(local_path, "rt", encoding="utf-8") as stream:
+            raw = pd.read_csv(stream)
+        clean, stats = canonicalize(raw, "huggingface_smtrading")
+        return clean, stats
     def gen():
-        for rel in parquet_files:
-            path = local / rel
-            if not path.exists():
-                continue
-            raw = pd.read_parquet(path)
-            clean, _ = canonicalize(raw, "huggingface_smtrading")
+        for rel in daily_files:
+            clean, _ = read_one(rel)
             for _, frame in clean.groupby("day", sort=True):
                 yield frame.reset_index(drop=True)
-    # Read the first and last day once for provenance; snapshot file sizes and names are preserved.
-    first = local / parquet_files[0]
-    last = local / parquet_files[-1]
-    first_df, first_stats = canonicalize(pd.read_parquet(first), "huggingface_smtrading")
-    last_df, last_stats = canonicalize(pd.read_parquet(last), "huggingface_smtrading")
+    first_df, first_stats = read_one(daily_files[0])
+    last_df, last_stats = read_one(daily_files[-1])
     stats = {
         "dataset": HF_DATASET,
-        "parquet_files": len(parquet_files),
-        "first_file": parquet_files[0],
-        "last_file": parquet_files[-1],
+        "daily_csv_gz_files": len(daily_files),
+        "first_file": daily_files[0],
+        "last_file": daily_files[-1],
         "raw_rows_first_file": first_stats["raw_rows"],
         "raw_rows_last_file": last_stats["raw_rows"],
         "start": first_df["timestamp"].min().isoformat(),
         "end": last_df["timestamp"].max().isoformat(),
-        "viewer_reported_rows": 28_600_000,
+        "viewer_reported_rows": 21_371_469,
+        "file_list_sha256": __import__("hashlib").sha256("\\n".join(daily_files).encode()).hexdigest(),
     }
     return gen(), stats
 
