@@ -349,7 +349,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
 def iter_group7_days(tmp_dir: Path):
     import gdown
     path = tmp_dir / "algotrade_group7_raw.csv"
-    result = gdown.download(url=GROUP7_URL, output=str(path), quiet=True, fuzzy=True)
+    result = gdown.download(id="1BU9X7Ipxa4BjMNG5wRC53XcuspfxHnBf", output=str(path), quiet=True)
     if not result or not path.exists() or path.stat().st_size < 100:
         raise RuntimeError("Google Drive Group7 download returned no usable file")
     raw = pd.read_csv(path, low_memory=False)
@@ -369,10 +369,10 @@ def iter_hf_days(tmp_dir: Path):
     daily_files = sorted(
         x for x in files
         if x.lower().endswith(".csv.gz")
-        and re.search(r"VN30F\\d{4}_\\d{8}\\.csv\\.gz$", x, re.I)
+        and x.lower().startswith("vn30f")
     )
     if not daily_files:
-        raise RuntimeError("Hugging Face CSV dataset returned no daily VN30F*.csv.gz tick files")
+        raise RuntimeError(f"Hugging Face CSV dataset returned no daily VN30F*.csv.gz tick files; repo file sample={files[:30]}")
     def read_one(rel):
         local_path = hf_hub_download(
             repo_id=HF_DATASET, filename=rel, repo_type="dataset",
