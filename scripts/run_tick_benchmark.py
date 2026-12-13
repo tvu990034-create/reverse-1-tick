@@ -653,10 +653,11 @@ def run_self_test():
     # Python zipfile.ZipInfo objects are not comparable; archive member
     # discovery must sort by an explicit filename key.
     import zipfile
-    members = sorted_data_archive_members([
-        zipfile.ZipInfo("z-last.csv"),
-        zipfile.ZipInfo("a-first.csv"),
-    ])
+    zip_members = [zipfile.ZipInfo("z-last.csv"), zipfile.ZipInfo("a-first.csv")]
+    # ZipInfo.file_size defaults to zero; these fixtures represent real files.
+    for member in zip_members:
+        member.file_size = 1
+    members = sorted_data_archive_members(zip_members)
     if [member.filename for member in members] != ["a-first.csv", "z-last.csv"]:
         raise AssertionError("ZIP candidate file ordering is not stable")
 
