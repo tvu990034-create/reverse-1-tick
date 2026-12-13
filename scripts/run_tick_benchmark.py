@@ -467,6 +467,163 @@ def iter_hf_days(tmp_dir: Path):
     return gen(), stats
 
 
+
+def iter_kaggle_days(tmp_dir: Path):
+    """Try a public Kaggle VN30F1M tick/spread archive; reject non-tick files.
+
+    The dataset is external and its provenance/schema are not assumed. Only
+    rows with an explicit timestamp and transaction-price column are eligible.
+    """
+    import gzip
+    import hashlib
+    import io
+    import urllib.request
+    import zipfile
+
+    dataset_url = "https://www.kaggle.com/api/v1/datasets/download/khimduong/vn30-market-making"
+    archive = tmp_dir / "kaggle-vn30-market-making.zip"
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    request = urllib.request.Request(
+        dataset_url,
+        headers={"User-Agent": "reverse-1-tick-benchmark/1.0"},
+    )
+    with urllib.request.urlopen(request, timeout=180) as response, archive.open("wb") as out:
+        while True:
+            chunk = response.read(1 << 20)
+            if not chunk:
+                break
+            out.write(chunk)
+
+    archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if not zipfile.is_zipfile(archive):
+        raise RuntimeError("Kaggle public download did not return a ZIP archive")
+
+    with zipfile.ZipFile(archive) as zf:
+        members = sorted(
+            info for info in zf.infolist()
+            if not info.is_dir()
+            and info.file_size > 0
+            and info.filename.lower().endswith((".csv", ".csv.gz", ".parquet"))
+        )
+        if not members:
+            raise RuntimeError("Kaggle archive contains no CSV/CSV.GZ/Parquet files")
+
+        file_summaries = []
+        aggregate = {
+            "dataset": "khimduong/vn30-market-making",
+            "download_url": dataset_url,
+            "archive_sha256": archive_sha,
+            "archive_bytes": int(archive.stat().st_size),
+            "candidate_files": len(members),
+            "files_used": [],
+        }
+
+        def gen():
+            total_raw = total_valid = 0
+            min_ts = max_ts = None
+            for info in members:
+                name = info.filename
+                low = name.lower()
+                if not any(x in low for x in ("vn30", "future", "tick", "trade", "spread")):
+                    continue
+                raw = None
+                with zf.open(info) as src:
+                    if low.endswith(".csv.gz"):
+                        with gzip.GzipFile(fileobj=src) as stream:
+                            raw = pd.read_csv(stream, low_memory=False)
+                    elif low.endswith(".csv"):
+                        raw = pd.read_csv(src, low_memory=False)
+                    elif low.endswith(".parquet"):
+                        raw = pd.read_parquet(io.BytesIO(src.read()))
+                if raw is None or raw.empty:
+                    continue
+
+                # This is a tick benchmark, not an OHLCV-bar benchmark.
+                time_col = _find_col(raw.columns, [
+                    "DateTime", "datetime", "timestamp", "trade_time",
+                    "time_stamp", "traded_at", "time",
+                ])
+                price_col = _find_col(raw.columns, [
+                    "price", "matchPrice", "matched_price", "trade_price",
+                    "last_price", "last",
+                ])
+                if time_col is None or price_col is None:
+                    file_summaries.append({
+                        "file": name, "rows": int(len(raw)),
+                        "status": "rejected_no_timestamp_or_trade_price",
+                        "columns": [str(x) for x in raw.columns[:40]],
+                    })
+                    continue
+
+                symbol_col = _find_col(raw.columns, [
+                    "futurecode", "instrument", "symbol", "ticker",
+                    "tickersymbol", "contract", "code",
+                ])
+                if symbol_col is not None:
+                    symbols = raw[symbol_col].astype(str).str.upper().str.strip()
+                    keep = symbols.str.contains("VN30F", regex=False)
+                    if keep.any():
+                        raw = raw.loc[keep].copy()
+                    elif symbols.nunique(dropna=True) != 1:
+                        file_summaries.append({
+                            "file": name, "rows": int(len(raw)),
+                            "status": "rejected_ambiguous_instrument",
+                        })
+                        continue
+                    elif "VN30F" not in symbols.dropna().iloc[0]:
+                        file_summaries.append({
+                            "file": name, "rows": int(len(raw)),
+                            "status": "rejected_non_vn30f_instrument",
+                        })
+                        continue
+
+                volume_col = _find_col(raw.columns, [
+                    "volume", "matchQtty", "quantity", "qty",
+                    "trade_volume", "matched_volume",
+                ])
+                missing_volume = volume_col is None
+                if missing_volume:
+                    raw["volume"] = 0
+
+                # The Group7 branch handles front-month monthly contract codes.
+                source_tag = "algotrade_group7" if symbol_col is not None else "kaggle_vn30_market_making"
+                clean, stats = canonicalize(raw, source_tag)
+                total_raw += stats["raw_rows"]
+                total_valid += stats["valid_rows"]
+                day_min = clean["timestamp"].min()
+                day_max = clean["timestamp"].max()
+                min_ts = day_min if min_ts is None else min(min_ts, day_min)
+                max_ts = day_max if max_ts is None else max(max_ts, day_max)
+                aggregate["files_used"].append({
+                    "file": name,
+                    "raw_rows": stats["raw_rows"],
+                    "valid_rows": stats["valid_rows"],
+                    "start": stats["start"],
+                    "end": stats["end"],
+                    "columns": stats["columns"],
+                    "symbol_validation": stats["symbol_validation"],
+                    "missing_volume_filled_zero": missing_volume,
+                })
+                for _, frame in clean.groupby("day", sort=True):
+                    yield frame.reset_index(drop=True)
+
+            aggregate.update({
+                "raw_rows": int(total_raw),
+                "valid_rows": int(total_valid),
+                "invalid_rows": int(total_raw - total_valid),
+                "start": None if min_ts is None else min_ts.isoformat(),
+                "end": None if max_ts is None else max_ts.isoformat(),
+                "file_manifest": file_summaries,
+            })
+            if total_valid == 0:
+                raise RuntimeError(
+                    "Kaggle archive contained no usable VN30F transaction-tick rows; "
+                    f"file_probe={file_summaries[:10]}"
+                )
+
+        return gen(), aggregate
+
+
 def run_self_test():
     ts = pd.date_range("2023-01-03 09:00:00", periods=300, freq="s")
     p = 1800 + np.cumsum(np.where(np.arange(300) % 3 == 0, 0.1, -0.1))
@@ -531,6 +688,16 @@ def main():
     except Exception as exc:
         failures.append({"source": HF_DATASET, "error": f"{type(exc).__name__}: {exc}"})
         print(f"HF_SOURCE_UNAVAILABLE: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+    # Source 3: public Kaggle VN30 market-making tick/spread archive.
+    # It is accepted only when its files contain an explicit timestamp + price.
+    try:
+        days, stats = iter_kaggle_days(tmp_dir)
+        result = evaluate_source("kaggle_khimduong_vn30_market_making", days, stats)
+        sources.append(result)
+    except Exception as exc:
+        failures.append({"source": "kaggle_khimduong_vn30_market_making", "error": f"{type(exc).__name__}: {exc}"})
+        print(f"KAGGLE_SOURCE_UNAVAILABLE: {type(exc).__name__}: {exc}", file=sys.stderr)
 
     if not sources:
         raise RuntimeError("No public tick source could be downloaded and parsed; see failures in log")
