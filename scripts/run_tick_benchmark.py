@@ -248,6 +248,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
         "session_gap_boundaries": 0, "warmup_excluded": 0, "train_n": 0,
     })
     fitted_months = []
+    observed = defaultdict(int)
     for day in daily_frames:
         date_key = day["day"].iloc[0]
         this_month = date_key[:7]
@@ -273,15 +274,16 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
         bucket = buckets[this_month]
         for k in ("ticks", "transitions", "doji", "up", "down", "session_gap_boundaries", "warmup_excluded"):
             bucket[k] += int(day_counts[k])
-        if len(y):
+            observed[k] += int(day_counts[k])
+        if len(y) and model is not None and date_key >= "2023-01-01":
+            # Baseline and fitted model are scored on identical OOS rows.
             base_correct = int((base_pred == y).sum())
             bucket["baseline_correct"] += base_correct
             bucket["baseline_n"] += int(len(y))
-            if model is not None and date_key >= "2023-01-01":
-                pred = model.predict(X).astype(np.int8)
-                bucket["model_correct"] += int((pred == y).sum())
-                bucket["model_n"] += int(len(y))
-                bucket["train_n"] = max(bucket["train_n"], int(sum(len(x) for x in history_y)))
+            pred = model.predict(X).astype(np.int8)
+            bucket["model_correct"] += int((pred == y).sum())
+            bucket["model_n"] += int(len(y))
+            bucket["train_n"] = max(bucket["train_n"], int(sum(len(x) for x in history_y)))
         if len(y):
             sx, sy = sample_day(X, y, rng)
             month_samples_X.append(sx)
@@ -313,6 +315,14 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
             "baseline_conditional_da_pct": round(100 * b["baseline_correct"] / b["baseline_n"], 4) if b["baseline_n"] else None,
             "baseline_n": b["baseline_n"],
         })
+    source_stats = dict(source_stats)
+    source_stats["observed_tick_rows_all_dates"] = int(observed["ticks"])
+    source_stats["same_session_next_trade_transitions"] = int(observed["transitions"])
+    source_stats["doji_outcomes_after_warmup"] = int(observed["doji"])
+    source_stats["up_outcomes_after_warmup"] = int(observed["up"])
+    source_stats["down_outcomes_after_warmup"] = int(observed["down"])
+    source_stats["session_gap_boundaries"] = int(observed["session_gap_boundaries"])
+    source_stats["warmup_rows_excluded"] = int(observed["warmup_excluded"])
     return {
         "source": source_name,
         "source_data": source_stats,
