@@ -468,6 +468,23 @@ def iter_hf_days(tmp_dir: Path):
 
 
 
+def sorted_data_archive_members(infos):
+    """Return candidate ZIP members in stable filename order.
+
+    ZipInfo objects are not orderable in Python; sorting them directly raises
+    TypeError. Always provide an explicit key.
+    """
+    return sorted(
+        (
+            info for info in infos
+            if not info.is_dir()
+            and info.file_size > 0
+            and info.filename.lower().endswith((".csv", ".csv.gz", ".parquet"))
+        ),
+        key=lambda info: info.filename.casefold(),
+    )
+
+
 def iter_kaggle_days(tmp_dir: Path):
     """Try a public Kaggle VN30F1M tick/spread archive; reject non-tick files.
 
@@ -499,12 +516,7 @@ def iter_kaggle_days(tmp_dir: Path):
         raise RuntimeError("Kaggle public download did not return a ZIP archive")
 
     with zipfile.ZipFile(archive) as zf:
-        members = sorted(
-            info for info in zf.infolist()
-            if not info.is_dir()
-            and info.file_size > 0
-            and info.filename.lower().endswith((".csv", ".csv.gz", ".parquet"))
-        )
+        members = sorted_data_archive_members(zf.infolist())
         if not members:
             raise RuntimeError("Kaggle archive contains no CSV/CSV.GZ/Parquet files")
 
@@ -638,6 +650,16 @@ def run_self_test():
     if len(y1) == 0 or X1.shape[1] != len(FEATURE_NAMES):
         raise AssertionError("Synthetic one-tick fixture did not produce features")
 
+    # Python zipfile.ZipInfo objects are not comparable; archive member
+    # discovery must sort by an explicit filename key.
+    import zipfile
+    members = sorted_data_archive_members([
+        zipfile.ZipInfo("z-last.csv"),
+        zipfile.ZipInfo("a-first.csv"),
+    ])
+    if [member.filename for member in members] != ["a-first.csv", "z-last.csv"]:
+        raise AssertionError("ZIP candidate file ordering is not stable")
+
     # Group7 has multiple VN30FYYMM contracts: verify front-month roll selection.
     contracts = pd.DataFrame({
         "DateTime": [
@@ -653,7 +675,7 @@ def run_self_test():
         raise AssertionError(f"Front-month contract selection failed: {clean['price'].tolist()}")
     if contract_stats.get("contract_rows_after") != 2:
         raise AssertionError("Front-month contract filter stats are incorrect")
-    print("SELF_TEST=PASS causal feature perturbation + front-month contract selection")
+    print("SELF_TEST=PASS causal feature perturbation + front-month contract selection + ZIP member ordering")
 
 
 def main():
