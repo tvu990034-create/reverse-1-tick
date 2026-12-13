@@ -1,0 +1,15 @@
+instrument: VN30F1M
+bar_minutes: 5
+source_repo: https://github.com/tvu990034-create/vnindex
+source_snapshot_sha: 71861378f92f92f795edc83e742d42eeed96770c
+source_readonly: true
+local_readonly_clone: ""
+github_raw_base: "https://raw.githubusercontent.com/tvu990034-create/vnindex"
+
+primary:
+  filename: VN30F1M_5m.csv
+  source_path: data/VN30F1M_5m.csv
+
+additional_eval:
+  filename: VN30F1M_5m_test.csv
+  source_path: data/VN30F1M_5m_test.csv

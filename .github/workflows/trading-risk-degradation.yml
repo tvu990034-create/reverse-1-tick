@@ -1,0 +1,67 @@
+name: trading-risk-degradation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/reverse/worst_predictor/trading_risk_degradation.py"
+      - "src/reverse/worst_predictor/supertrend_volume_engine.py"
+      - "src/reverse/worst_predictor/advanced_ml_slop.py"
+      - "src/reverse/data/**"
+      - "scripts/run_trading_risk_degradation.py"
+      - "tests/test_trading_risk_degradation.py"
+      - "config/data.yaml"
+      - "data/raw/VN30F1M_5m.csv"
+      - ".github/workflows/trading-risk-degradation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Risk overlay unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lightweight test dependencies
+        run: pip install numpy pandas pytest
+      - name: Compile risk overlay and tests
+        run: python -m py_compile src/reverse/worst_predictor/trading_risk_degradation.py tests/test_trading_risk_degradation.py
+      - name: Run risk overlay tests
+        run: pytest -q tests/test_trading_risk_degradation.py
+        env:
+          PYTHONPATH: src
+
+  portfolio-benchmark:
+    name: Active-engine risk and P&L benchmark
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark dependencies
+        run: pip install numpy pandas pyyaml scikit-learn
+      - name: Compile benchmark modules
+        run: python -m py_compile src/reverse/worst_predictor/trading_risk_degradation.py src/reverse/worst_predictor/advanced_ml_slop.py src/reverse/worst_predictor/supertrend_volume_engine.py scripts/run_trading_risk_degradation.py
+      - name: Run active-engine trading risk benchmark
+        run: python scripts/run_trading_risk_degradation.py
+        env:
+          PYTHONPATH: src
+      - name: Upload risk and trade-ledger reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: trading-risk-degradation-${{ github.sha }}
+          path: |
+            experiments/reports/TRADING_RISK_DEGRADATION_LATEST.md
+            experiments/reports/TRADING_RISK_DEGRADATION_LATEST.json
+            experiments/reports/trading_risk_degradation/*.csv
+          if-no-files-found: error
+          retention-days: 30

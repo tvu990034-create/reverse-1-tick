@@ -1,0 +1,50 @@
+name: prediction-metric-minimization
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  metric-minimization-benchmark:
+    name: Full-coverage 14-metric benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile source and test modules
+        run: python -m compileall -q src tests
+      - name: Test retained engine, data contract and metric definitions
+        run: >-
+          pytest -q
+          tests/test_hybrid_negative_control.py
+          tests/test_market_data_integrity.py
+          tests/test_loader_boundary_validation.py
+          tests/test_preprocessing_eligibility.py
+          tests/test_data_freshness.py
+          tests/test_prediction_metrics.py
+        env:
+          PYTHONPATH: src
+      - name: Run 14-metric minimization benchmark
+        run: python scripts/run_prediction_minimization.py
+        env:
+          PYTHONPATH: src
+      - name: Upload prediction-metric benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-metric-minimization-${{ github.sha }}
+          path: |
+            experiments/reports/PREDICTION_MINIMIZATION_LATEST.md
+            experiments/reports/PREDICTION_MINIMIZATION_LATEST.json
+          if-no-files-found: error
+          retention-days: 30

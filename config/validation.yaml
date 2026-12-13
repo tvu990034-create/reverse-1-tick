@@ -1,0 +1,23 @@
+n_outer_folds: 4
+holdout_fraction: 0.10
+purge_bars: 1
+embargo_bars: 1
+min_final_oos_trades: 200
+wilson_z: 1.96
+block_bootstrap_size: 50
+n_bootstrap: 400
+holdout_consumed_if_reused: true
+# Primary 5m test file overlaps the primary CSV; do not treat it as independent.
+treat_vn30f1m_5m_test_as_independent_holdout: false
+
+# Strict confirmatory negative-control protocol. Keep consumed observations frozen.
+two_period_oos:
+  consumed_through: "2026-11-27 04:20:00"
+  min_signals_per_period: 2000
+  minimum_coverage: 0.70
+  maximum_accuracy: 0.45
+  confidence_level: 0.95
+  maximum_bootstrap_upper: 0.50
+  bootstrap_resamples: 4000
+  expected_block_length: 25
+  bootstrap_seed: 20261208

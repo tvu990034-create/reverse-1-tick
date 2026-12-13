@@ -1,0 +1,46 @@
+name: two-period-confirmatory-oos
+
+on:
+  push:
+    branches:
+      - research/oos-two-period-accuracy-floor
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-engine-confirmatory-evaluation:
+    name: Frozen-engine OOS protocol and integrity checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile source and tests
+        run: python -m compileall -q src tests
+      - name: Run full repository tests
+        run: pytest -q
+        env:
+          PYTHONPATH: src
+      - name: Run frozen two-period OOS acceptance benchmark
+        run: python scripts/run_two_period_oos_acceptance.py
+        env:
+          PYTHONPATH: src
+      - name: Upload confirmatory evaluation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: two-period-oos-acceptance-${{ github.sha }}
+          path: |
+            experiments/reports/TWO_PERIOD_OOS_ACCEPTANCE_LATEST.md
+            experiments/reports/TWO_PERIOD_OOS_ACCEPTANCE_LATEST.json
+            experiments/reports/two_period_oos_acceptance_*.json
+          if-no-files-found: error
+          retention-days: 90

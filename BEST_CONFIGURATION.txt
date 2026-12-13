@@ -1,0 +1,41 @@
+SOLE ACTIVE ENGINE
+==================
+
+Engine ID:
+  engine
+
+Active implementation:
+  src/reverse/worst_predictor/supertrend_volume_engine.py
+  src/reverse/worst_predictor/advanced_ml_slop.py
+
+Advanced ML & Model Intelligence catalogue:
+  22 model families
+  3 intentionally mismatched target horizons: 1, 3, 8 bars
+  7 probability/confidence/entropy transforms
+  8 ensemble-pooling methods
+  Up to 630 scored model and ensemble candidates
+  OHLCV, candle-shape, momentum, volatility, volume, clock and baseline features
+
+Training and negative-control selection:
+  Eligible 2023 outcomes only
+  First 70% chronological development slice used to fit candidate models
+  Shifted horizon labels purged before the inner selection boundary
+  Later 30% chronological 2023 slice used to select the lowest one-bar accuracy
+  Selected model/ensemble, horizon and probability transform frozen after selection
+  Refit the selected candidate on eligible 2023 outcomes only
+  Keep its raw UP/DOWN forecast from 2024 onward
+  No post-2023 reselection or future labels
+  Full UP/DOWN coverage
+
+Statistical comparator:
+  4,000 unique causal statistical variants
+  src/reverse/worst_predictor/statistical_slop.py
+
+Calculus comparator:
+  Fixed four-transform calculus baseline
+
+Integrity:
+  Exact 5-minute contiguous non-doji outcomes only
+  Unchanged labels; no abstention or class reweighting
+  Feature engineering uses current and prior completed bars only
+  2024-2026 historical replay is not a fresh prospective holdout

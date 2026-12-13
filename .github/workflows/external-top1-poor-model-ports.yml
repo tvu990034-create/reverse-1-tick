@@ -1,0 +1,61 @@
+name: external-top1-poor-model-ports
+
+on:
+  push:
+    branches:
+      - research/top1-poor-model-ports-2026-12-10
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/screen_external_top1_ports.py"
+      - "src/reverse/worst_predictor/third_party_poor_hit_models.py"
+      - "src/reverse/worst_predictor/external_weak_models.py"
+      - "tests/test_external_top1_ports.py"
+      - "requirements.txt"
+      - ".github/workflows/external-top1-poor-model-ports.yml"
+      - "data/raw/VN30F1M_5m.csv"
+  workflow_dispatch:
+
+concurrency:
+  group: external-top1-poor-model-ports-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Adapt and evaluate external poor-accuracy model families
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU PyTorch
+        run: pip install torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+      - name: Install project and model dependencies
+        run: pip install -r requirements.txt
+      - name: Compile source, scripts, and tests
+        run: python -m compileall -q src tests scripts
+      - name: Run focused temporal and model-port tests
+        run: pytest -q tests/test_external_top1_ports.py tests/test_external_weak_models.py
+        env:
+          PYTHONPATH: src:.
+      - name: Run chronological VN30F1M Top-1 port screen
+        run: python scripts/screen_external_top1_ports.py
+        env:
+          PYTHONPATH: src:.
+      - name: Upload reproducible report
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-top1-port-screen
+          path: |
+            experiments/reports/EXTERNAL_TOP1_PORT_SCREEN_LATEST.md
+            experiments/reports/EXTERNAL_TOP1_PORT_SCREEN_LATEST.json
+            experiments/reports/external_top1_port_screen_*.json
+          if-no-files-found: error
+          retention-days: 90

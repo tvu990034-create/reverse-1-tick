@@ -1,0 +1,68 @@
+name: external-weak-model-screen
+
+concurrency:
+  group: external-weak-model-screen-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - experiment/external-low-accuracy-models-2026-12-08
+      - experiment/external-poor-hit-rate-ports-2026-12-10
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/reverse/worst_predictor/external_weak_models.py"
+      - "src/reverse/worst_predictor/third_party_poor_hit_models.py"
+      - "scripts/screen_external_weak_models.py"
+      - "scripts/screen_third_party_poor_hit_models.py"
+      - "tests/test_external_weak_models.py"
+      - "tests/test_third_party_poor_hit_models.py"
+      - ".github/workflows/external-weak-model-screen.yml"
+      - "requirements-weak-model-screen.txt"
+      - "data/raw/VN30F1M_5m.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-model-screen:
+    name: Reproduce weak external model families on VN30F1M
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install base dependencies
+        run: pip install -r requirements.txt -r requirements-weak-model-screen.txt
+      - name: Install CPU PyTorch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Compile source and tests
+        run: python -m compileall -q src tests scripts
+      - name: Run focused feature and model tests
+        run: pytest -q tests/test_external_weak_models.py tests/test_third_party_poor_hit_models.py
+        env:
+          PYTHONPATH: src
+      - name: Run existing fixed chronological weak-model screen
+        run: python scripts/screen_external_weak_models.py
+        env:
+          PYTHONPATH: src
+      - name: Run third-party poor-hit-rate model screen
+        run: python scripts/screen_third_party_poor_hit_models.py
+        env:
+          PYTHONPATH: src
+      - name: Upload external weak-model reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-weak-model-screen-${{ github.sha }}
+          path: |
+            experiments/reports/EXTERNAL_WEAK_MODEL_SCREEN_LATEST.md
+            experiments/reports/external_weak_model_screen_*.json
+            experiments/reports/THIRD_PARTY_POOR_HIT_SCREEN_LATEST.md
+            experiments/reports/third_party_poor_hit_screen_*.json
+          if-no-files-found: error
+          retention-days: 90
