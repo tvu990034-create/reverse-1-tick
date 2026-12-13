@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import warnings
+from datetime import date, timedelta
 from collections import defaultdict
 from pathlib import Path
 
@@ -56,6 +57,18 @@ def _parse_timestamp(s: pd.Series) -> pd.Series:
     return pd.to_datetime(s, errors="coerce", format="mixed")
 
 
+def _third_thursday(year: int, month: int) -> date:
+    """Nominal VN30 futures final trading day: third Thursday of expiry month.
+
+    Public source data does not include the exchange holiday calendar. The
+    third-Thursday rule is therefore an explicit calendar proxy; holidays can
+    move the actual last trading day to the preceding session.
+    """
+    first = date(year, month, 1)
+    first_thursday = first + timedelta(days=(3 - first.weekday()) % 7)
+    return first_thursday + timedelta(days=14)
+
+
 def canonicalize(raw: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict]:
     raw = raw.copy()
     time_col = _find_col(raw.columns, ["DateTime", "datetime", "timestamp", "trade_time", "time_stamp", "traded_at"])
@@ -77,22 +90,67 @@ def canonicalize(raw: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict]:
 
     symbol_col = _find_col(raw.columns, ["futurecode", "instrument", "symbol", "ticker", "tickersymbol", "contract", "code"])
     symbol_note = "not_present"
+    contract_filter_stats = {}
     if source == "algotrade_group7" and symbol_col is not None:
         symbols = raw[symbol_col].astype(str).str.upper().str.strip()
         f1m = symbols.str.contains("VN30F1M", regex=False)
         if f1m.any():
+            rows_before = len(raw)
             raw = raw.loc[f1m].copy()
             ts = ts.loc[f1m]
-            symbol_note = f"filtered {symbol_col} to VN30F1M"
-        elif symbols.nunique(dropna=True) == 1:
-            symbol_note = f"single symbol only: {symbols.dropna().iloc[0]}"
+            symbol_note = f"filtered {symbol_col} to VN30F1M alias"
+            contract_filter_stats = {
+                "contract_rows_before": int(rows_before),
+                "contract_rows_after": int(len(raw)),
+                "contract_filter": "VN30F1M alias",
+            }
         else:
-            raise ValueError(
-                f"Ambiguous contract symbols in {symbol_col}: {symbols.dropna().unique()[:8].tolist()}; "
-                "cannot isolate VN30F1M front-month without a contract map"
-            )
+            # Group7 stores real monthly contract symbols (VN30FYYMM), not
+            # the continuous alias VN30F1M. Select the nearest unexpired
+            # contract on each trading date to form a front-month tick tape.
+            all_codes = sorted(symbols.dropna().unique().tolist())
+            expiry_by_symbol = {}
+            for code in all_codes:
+                match = re.search(r"VN30F(\\d{2})(0[1-9]|1[0-2])", code)
+                if match:
+                    expiry_by_symbol[code] = _third_thursday(
+                        2000 + int(match.group(1)), int(match.group(2))
+                    )
+            if all_codes and len(expiry_by_symbol) == len(all_codes):
+                trade_dates = pd.to_datetime(ts, errors="coerce").dt.date
+                all_expiries = sorted(set(expiry_by_symbol.values()))
+                front_by_date = {}
+                for day in sorted(d for d in trade_dates.dropna().unique()):
+                    candidates = [expiry for expiry in all_expiries if expiry >= day]
+                    front_by_date[day] = candidates[0] if candidates else None
+                row_expiries = symbols.map(expiry_by_symbol)
+                front_expiries = trade_dates.map(front_by_date)
+                keep = row_expiries.eq(front_expiries) & front_expiries.notna()
+                rows_before = len(raw)
+                raw = raw.loc[keep].copy()
+                ts = ts.loc[keep]
+                symbol_note = (
+                    f"front-month filtered {symbol_col}: nearest unexpired "
+                    "VN30FYYMM by nominal third-Thursday expiry"
+                )
+                contract_filter_stats = {
+                    "contract_rows_before": int(rows_before),
+                    "contract_rows_after": int(len(raw)),
+                    "contracts_seen": all_codes,
+                    "contract_filter": "nearest unexpired monthly contract",
+                    "expiry_rule": "third Thursday; holiday-adjusted expiry not available",
+                }
+                if raw.empty:
+                    raise ValueError("Front-month contract filter produced no usable rows")
+            elif symbols.nunique(dropna=True) == 1:
+                symbol_note = f"single contract only: {symbols.dropna().iloc[0]}"
+            else:
+                raise ValueError(
+                    f"Cannot map Group7 contract symbols in {symbol_col}: "
+                    f"{symbols.dropna().unique()[:8].tolist()}"
+                )
     elif source == "algotrade_group7":
-        symbol_note = "no symbol column; relies on dataset README identification as VN30F1M"
+        symbol_note = "no symbol column; relies on source project VN30F1M identification"
 
     side_col = _find_col(raw.columns, ["MarketOrderType", "side", "aggressor", "trade_side", "ordertype"])
     out = pd.DataFrame({
@@ -121,6 +179,7 @@ def canonicalize(raw: pd.DataFrame, source: str) -> tuple[pd.DataFrame, dict]:
         "end": out["timestamp"].max().isoformat(),
         "symbol_validation": symbol_note,
         "columns": [str(c) for c in raw.columns],
+        **contract_filter_stats,
     }
     return out, stats
 
@@ -294,7 +353,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
     month_rows = []
     for month, b in sorted(buckets.items()):
         b["model_conditional_da_pct"] = round(100 * b["model_correct"] / b["model_n"], 4) if b["model_n"] else None
-        b["model_coverage_pct"] = 100.0 if b["model_n"] else 0.0
+        b["model_coverage_pct"] = round(100 * b["model_n"] / b["eligible_n"], 4) if b["eligible_n"] else 0.0
         b["baseline_conditional_da_pct"] = round(100 * b["baseline_correct"] / b["baseline_n"], 4) if b["baseline_n"] else None
         month_rows.append({"month": month, **b})
     total_model_n = sum(b["model_n"] for b in buckets.values())
@@ -302,7 +361,10 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
     total_model_correct = sum(b["model_correct"] for b in buckets.values())
     total_base_n = sum(b["baseline_n"] for b in buckets.values())
     total_base_correct = sum(b["baseline_correct"] for b in buckets.values())
-    years = defaultdict(lambda: {"model_correct": 0, "model_n": 0, "baseline_correct": 0, "baseline_n": 0})
+    years = defaultdict(lambda: {
+        "model_correct": 0, "model_n": 0, "baseline_correct": 0,
+        "baseline_n": 0, "eligible_n": 0,
+    })
     for month, b in buckets.items():
         yr = month[:4]
         for k in years[yr]:
@@ -313,6 +375,7 @@ def evaluate_source(source_name: str, daily_frames, source_stats: dict) -> dict:
             "year": yr,
             "model_conditional_da_pct": round(100 * b["model_correct"] / b["model_n"], 4) if b["model_n"] else None,
             "model_coverage_pct": round(100 * b["model_n"] / b["eligible_n"], 4) if b["eligible_n"] else 0.0,
+            "eligible_n": b["eligible_n"],
             "model_n": b["model_n"],
             "baseline_conditional_da_pct": round(100 * b["baseline_correct"] / b["baseline_n"], 4) if b["baseline_n"] else None,
             "baseline_n": b["baseline_n"],
@@ -417,7 +480,23 @@ def run_self_test():
         raise AssertionError("Future perturbation changed earlier features")
     if len(y1) == 0 or X1.shape[1] != len(FEATURE_NAMES):
         raise AssertionError("Synthetic one-tick fixture did not produce features")
-    print("SELF_TEST=PASS causal feature perturbation test")
+
+    # Group7 has multiple VN30FYYMM contracts: verify front-month roll selection.
+    contracts = pd.DataFrame({
+        "DateTime": [
+            "2023-01-10 09:00:00", "2023-01-10 09:00:01",
+            "2023-01-20 09:00:00", "2023-01-20 09:00:01",
+        ],
+        "Price": [100.0, 200.0, 101.0, 201.0],
+        "Volume": [1, 1, 1, 1],
+        "tickerSymbol": ["VN30F2301", "VN30F2302", "VN30F2301", "VN30F2302"],
+    })
+    clean, contract_stats = canonicalize(contracts, "algotrade_group7")
+    if clean["price"].tolist() != [100.0, 201.0]:
+        raise AssertionError(f"Front-month contract selection failed: {clean['price'].tolist()}")
+    if contract_stats.get("contract_rows_after") != 2:
+        raise AssertionError("Front-month contract filter stats are incorrect")
+    print("SELF_TEST=PASS causal feature perturbation + front-month contract selection")
 
 
 def main():
