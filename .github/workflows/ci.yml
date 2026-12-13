@@ -27,3 +27,32 @@ jobs:
         run: pytest
         env:
           PYTHONPATH: .:src
+
+  tick-benchmark:
+    name: VN30F1M one-next-tick Conditional DA
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install raw tick benchmark dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas scikit-learn gdown huggingface_hub pyarrow
+      - name: Verify causal feature construction
+        run: python scripts/run_tick_benchmark.py --self-test
+      - name: Run raw tick benchmark
+        run: python scripts/run_tick_benchmark.py --output experiments/reports/tick_benchmark.json
+      - name: Upload benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vn30f1m-one-tick-benchmark
+          path: |
+            experiments/reports/tick_benchmark.json
+            experiments/reports/tick_benchmark.md
+          if-no-files-found: warn
+          retention-days: 30
